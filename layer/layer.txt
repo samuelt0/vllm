@@ -1,0 +1,781 @@
+========================================
+Running: nsys profile -o layer/layer1 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 1024 --hidden-dim 3072
+Started at: Mon Feb  2 03:01:17 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 1024, Effective tokens: 1024
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          1024
+  Hidden dim:      3072
+  Total elements:  3,145,728
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [1024, 3072] torch.bfloat16
+  output:        [1024, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:           6.29 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:         6.29 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           6.30 MB
+  Total write:          6.29 MB
+  Total:               12.59 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0218 ms
+  Std:   0.0115 ms
+  Min:   0.0178 ms
+  Max:   0.1316 ms
+
+Bandwidth:
+  576.6 GB/s (7.2% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-3856.qdstrm'
+[1/1] [0%                          ] layer1.nsys-rep[1/1] [0%                          ] layer1.nsys-rep[1/1] [==21%                       ] layer1.nsys-rep[1/1] [===23%                      ] layer1.nsys-rep[1/1] [====26%                     ] layer1.nsys-rep[1/1] [====27%                     ] layer1.nsys-rep[1/1] [====28%                     ] layer1.nsys-rep[1/1] [=====29%                    ] layer1.nsys-rep[1/1] [=====30%                    ] layer1.nsys-rep[1/1] [=====31%                    ] layer1.nsys-rep[1/1] [======33%                   ] layer1.nsys-rep[1/1] [=======37%                  ] layer1.nsys-rep[1/1] [=======38%                  ] layer1.nsys-rep[1/1] [========40%                 ] layer1.nsys-rep[1/1] [========41%                 ] layer1.nsys-rep[1/1] [========42%                 ] layer1.nsys-rep[1/1] [=========43%                ] layer1.nsys-rep[1/1] [=========45%                ] layer1.nsys-rep[1/1] [=========46%                ] layer1.nsys-rep[1/1] [==========48%               ] layer1.nsys-rep[1/1] [==========49%               ] layer1.nsys-rep[1/1] [===========50%              ] layer1.nsys-rep[1/1] [===========52%              ] layer1.nsys-rep[1/1] [============55%             ] layer1.nsys-rep[1/1] [============56%             ] layer1.nsys-rep[1/1] [=============58%            ] layer1.nsys-rep[1/1] [=============59%            ] layer1.nsys-rep[1/1] [=============60%            ] layer1.nsys-rep[1/1] [==============61%           ] layer1.nsys-rep[1/1] [==============62%           ] layer1.nsys-rep[1/1] [===============66%          ] layer1.nsys-rep[1/1] [==================76%       ] layer1.nsys-rep[1/1] [========================100%] layer1.nsys-rep[1/1] [========================100%] layer1.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer1.nsys-rep
+Finished at: Mon Feb  2 03:01:28 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer2 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 03:01:28 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 2048, Effective tokens: 2048
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          2048
+  Hidden dim:      3072
+  Total elements:  6,291,456
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [2048, 3072] torch.bfloat16
+  output:        [2048, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          12.58 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:        12.58 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          12.59 MB
+  Total write:         12.58 MB
+  Total:               25.17 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0253 ms
+  Std:   0.0097 ms
+  Min:   0.0202 ms
+  Max:   0.0955 ms
+
+Bandwidth:
+  995.7 GB/s (12.4% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-ece7.qdstrm'
+[1/1] [0%                          ] layer2.nsys-rep[1/1] [0%                          ] layer2.nsys-rep[1/1] [==20%                       ] layer2.nsys-rep[1/1] [===23%                      ] layer2.nsys-rep[1/1] [====25%                     ] layer2.nsys-rep[1/1] [====26%                     ] layer2.nsys-rep[1/1] [====27%                     ] layer2.nsys-rep[1/1] [====28%                     ] layer2.nsys-rep[1/1] [=====30%                    ] layer2.nsys-rep[1/1] [=====31%                    ] layer2.nsys-rep[1/1] [=====32%                    ] layer2.nsys-rep[1/1] [=======37%                  ] layer2.nsys-rep[1/1] [=======38%                  ] layer2.nsys-rep[1/1] [========40%                 ] layer2.nsys-rep[1/1] [========41%                 ] layer2.nsys-rep[1/1] [========42%                 ] layer2.nsys-rep[1/1] [=========43%                ] layer2.nsys-rep[1/1] [=========45%                ] layer2.nsys-rep[1/1] [=========46%                ] layer2.nsys-rep[1/1] [==========47%               ] layer2.nsys-rep[1/1] [==========48%               ] layer2.nsys-rep[1/1] [==========49%               ] layer2.nsys-rep[1/1] [============54%             ] layer2.nsys-rep[1/1] [============55%             ] layer2.nsys-rep[1/1] [=============58%            ] layer2.nsys-rep[1/1] [=============59%            ] layer2.nsys-rep[1/1] [=============60%            ] layer2.nsys-rep[1/1] [==============61%           ] layer2.nsys-rep[1/1] [==============62%           ] layer2.nsys-rep[1/1] [===============65%          ] layer2.nsys-rep[1/1] [==================76%       ] layer2.nsys-rep[1/1] [========================100%] layer2.nsys-rep[1/1] [========================100%] layer2.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer2.nsys-rep
+Finished at: Mon Feb  2 03:01:39 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer3 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:01:39 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      3072
+  Total elements:  12,582,912
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 3072] torch.bfloat16
+  output:        [4096, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          25.17 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:        25.17 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          25.17 MB
+  Total write:         25.17 MB
+  Total:               50.34 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0317 ms
+  Std:   0.0068 ms
+  Min:   0.0271 ms
+  Max:   0.0727 ms
+
+Bandwidth:
+  1586.9 GB/s (19.8% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-3a5d.qdstrm'
+[1/1] [0%                          ] layer3.nsys-rep[1/1] [0%                          ] layer3.nsys-rep[1/1] [==21%                       ] layer3.nsys-rep[1/1] [===23%                      ] layer3.nsys-rep[1/1] [====26%                     ] layer3.nsys-rep[1/1] [====27%                     ] layer3.nsys-rep[1/1] [====28%                     ] layer3.nsys-rep[1/1] [=====29%                    ] layer3.nsys-rep[1/1] [=====30%                    ] layer3.nsys-rep[1/1] [=====31%                    ] layer3.nsys-rep[1/1] [======33%                   ] layer3.nsys-rep[1/1] [=======37%                  ] layer3.nsys-rep[1/1] [=======38%                  ] layer3.nsys-rep[1/1] [========40%                 ] layer3.nsys-rep[1/1] [========41%                 ] layer3.nsys-rep[1/1] [========42%                 ] layer3.nsys-rep[1/1] [=========43%                ] layer3.nsys-rep[1/1] [=========44%                ] layer3.nsys-rep[1/1] [=========45%                ] layer3.nsys-rep[1/1] [=========46%                ] layer3.nsys-rep[1/1] [==========47%               ] layer3.nsys-rep[1/1] [==========49%               ] layer3.nsys-rep[1/1] [===========50%              ] layer3.nsys-rep[1/1] [============55%             ] layer3.nsys-rep[1/1] [============56%             ] layer3.nsys-rep[1/1] [============57%             ] layer3.nsys-rep[1/1] [=============58%            ] layer3.nsys-rep[1/1] [=============59%            ] layer3.nsys-rep[1/1] [=============60%            ] layer3.nsys-rep[1/1] [==============61%           ] layer3.nsys-rep[1/1] [==============62%           ] layer3.nsys-rep[1/1] [===============66%          ] layer3.nsys-rep[1/1] [==================76%       ] layer3.nsys-rep[1/1] [========================100%] layer3.nsys-rep[1/1] [========================100%] layer3.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer3.nsys-rep
+Finished at: Mon Feb  2 03:01:47 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer4 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:01:47 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 8192, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          8192
+  Hidden dim:      3072
+  Total elements:  25,165,824
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16
+  output:        [8192, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:        50.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          50.34 MB
+  Total write:         50.33 MB
+  Total:              100.67 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0448 ms
+  Std:   0.0063 ms
+  Min:   0.0409 ms
+  Max:   0.0884 ms
+
+Bandwidth:
+  2247.7 GB/s (28.1% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-7441.qdstrm'
+[1/1] [0%                          ] layer4.nsys-rep[1/1] [0%                          ] layer4.nsys-rep[1/1] [==21%                       ] layer4.nsys-rep[1/1] [===24%                      ] layer4.nsys-rep[1/1] [====26%                     ] layer4.nsys-rep[1/1] [====27%                     ] layer4.nsys-rep[1/1] [====28%                     ] layer4.nsys-rep[1/1] [=====29%                    ] layer4.nsys-rep[1/1] [=====30%                    ] layer4.nsys-rep[1/1] [=====31%                    ] layer4.nsys-rep[1/1] [======33%                   ] layer4.nsys-rep[1/1] [=======38%                  ] layer4.nsys-rep[1/1] [========40%                 ] layer4.nsys-rep[1/1] [========41%                 ] layer4.nsys-rep[1/1] [========42%                 ] layer4.nsys-rep[1/1] [=========43%                ] layer4.nsys-rep[1/1] [=========44%                ] layer4.nsys-rep[1/1] [=========46%                ] layer4.nsys-rep[1/1] [==========47%               ] layer4.nsys-rep[1/1] [==========48%               ] layer4.nsys-rep[1/1] [==========49%               ] layer4.nsys-rep[1/1] [===========50%              ] layer4.nsys-rep[1/1] [===========51%              ] layer4.nsys-rep[1/1] [===========52%              ] layer4.nsys-rep[1/1] [============56%             ] layer4.nsys-rep[1/1] [=============58%            ] layer4.nsys-rep[1/1] [=============60%            ] layer4.nsys-rep[1/1] [==============61%           ] layer4.nsys-rep[1/1] [==============62%           ] layer4.nsys-rep[1/1] [==============63%           ] layer4.nsys-rep[1/1] [===============66%          ] layer4.nsys-rep[1/1] [==================77%       ] layer4.nsys-rep[1/1] [========================100%] layer4.nsys-rep[1/1] [========================100%] layer4.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer4.nsys-rep
+Finished at: Mon Feb  2 03:01:58 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer5 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 2048
+Started at: Mon Feb  2 03:01:58 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 2048
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      2048
+  Total elements:  8,388,608
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 2048] torch.bfloat16
+  output:        [4096, 2048] torch.bfloat16
+  weight:        [2048] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          16.78 MB (tokens x hidden_dim x 2)
+  Read weight:          4.10 KB (hidden_dim x 2, L2 cached)
+  Write output:        16.78 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          16.78 MB
+  Total write:         16.78 MB
+  Total:               33.56 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0276 ms
+  Std:   0.0054 ms
+  Min:   0.0240 ms
+  Max:   0.0659 ms
+
+Bandwidth:
+  1214.4 GB/s (15.2% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-e536.qdstrm'
+[1/1] [0%                          ] layer5.nsys-rep[1/1] [0%                          ] layer5.nsys-rep[1/1] [==21%                       ] layer5.nsys-rep[1/1] [===24%                      ] layer5.nsys-rep[1/1] [====26%                     ] layer5.nsys-rep[1/1] [====27%                     ] layer5.nsys-rep[1/1] [====28%                     ] layer5.nsys-rep[1/1] [=====29%                    ] layer5.nsys-rep[1/1] [=====30%                    ] layer5.nsys-rep[1/1] [=====31%                    ] layer5.nsys-rep[1/1] [======33%                   ] layer5.nsys-rep[1/1] [=======38%                  ] layer5.nsys-rep[1/1] [========40%                 ] layer5.nsys-rep[1/1] [========41%                 ] layer5.nsys-rep[1/1] [========42%                 ] layer5.nsys-rep[1/1] [=========43%                ] layer5.nsys-rep[1/1] [=========45%                ] layer5.nsys-rep[1/1] [==========47%               ] layer5.nsys-rep[1/1] [==========48%               ] layer5.nsys-rep[1/1] [==========49%               ] layer5.nsys-rep[1/1] [===========51%              ] layer5.nsys-rep[1/1] [===========52%              ] layer5.nsys-rep[1/1] [============56%             ] layer5.nsys-rep[1/1] [============57%             ] layer5.nsys-rep[1/1] [=============59%            ] layer5.nsys-rep[1/1] [=============60%            ] layer5.nsys-rep[1/1] [==============61%           ] layer5.nsys-rep[1/1] [==============62%           ] layer5.nsys-rep[1/1] [===============66%          ] layer5.nsys-rep[1/1] [==================77%       ] layer5.nsys-rep[1/1] [========================100%] layer5.nsys-rep[1/1] [========================100%] layer5.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer5.nsys-rep
+Finished at: Mon Feb  2 03:02:07 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer6 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 4096
+Started at: Mon Feb  2 03:02:07 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 4096
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      4096
+  Total elements:  16,777,216
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 4096] torch.bfloat16
+  output:        [4096, 4096] torch.bfloat16
+  weight:        [4096] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          33.55 MB (tokens x hidden_dim x 2)
+  Read weight:          8.19 KB (hidden_dim x 2, L2 cached)
+  Write output:        33.55 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          33.56 MB
+  Total write:         33.55 MB
+  Total:               67.12 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0349 ms
+  Std:   0.0063 ms
+  Min:   0.0306 ms
+  Max:   0.0770 ms
+
+Bandwidth:
+  1920.5 GB/s (24.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-5e2a.qdstrm'
+[1/1] [0%                          ] layer6.nsys-rep[1/1] [0%                          ] layer6.nsys-rep[1/1] [==21%                       ] layer6.nsys-rep[1/1] [===23%                      ] layer6.nsys-rep[1/1] [====26%                     ] layer6.nsys-rep[1/1] [====27%                     ] layer6.nsys-rep[1/1] [====28%                     ] layer6.nsys-rep[1/1] [=====29%                    ] layer6.nsys-rep[1/1] [=====30%                    ] layer6.nsys-rep[1/1] [=====31%                    ] layer6.nsys-rep[1/1] [=====32%                    ] layer6.nsys-rep[1/1] [======33%                   ] layer6.nsys-rep[1/1] [=======37%                  ] layer6.nsys-rep[1/1] [=======38%                  ] layer6.nsys-rep[1/1] [========40%                 ] layer6.nsys-rep[1/1] [========41%                 ] layer6.nsys-rep[1/1] [========42%                 ] layer6.nsys-rep[1/1] [=========43%                ] layer6.nsys-rep[1/1] [=========46%                ] layer6.nsys-rep[1/1] [==========48%               ] layer6.nsys-rep[1/1] [==========49%               ] layer6.nsys-rep[1/1] [===========50%              ] layer6.nsys-rep[1/1] [============55%             ] layer6.nsys-rep[1/1] [=============58%            ] layer6.nsys-rep[1/1] [=============59%            ] layer6.nsys-rep[1/1] [=============60%            ] layer6.nsys-rep[1/1] [==============61%           ] layer6.nsys-rep[1/1] [==============62%           ] layer6.nsys-rep[1/1] [==============63%           ] layer6.nsys-rep[1/1] [===============66%          ] layer6.nsys-rep[1/1] [==================76%       ] layer6.nsys-rep[1/1] [========================100%] layer6.nsys-rep[1/1] [========================100%] layer6.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer6.nsys-rep
+Finished at: Mon Feb  2 03:02:18 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer7 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 03:02:18 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      8192
+  Total elements:  33,554,432
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 8192] torch.bfloat16
+  output:        [4096, 8192] torch.bfloat16
+  weight:        [8192] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          67.11 MB (tokens x hidden_dim x 2)
+  Read weight:         16.38 KB (hidden_dim x 2, L2 cached)
+  Write output:        67.11 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          67.13 MB
+  Total write:         67.11 MB
+  Total:              134.23 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0402 ms
+  Std:   0.0040 ms
+  Min:   0.0367 ms
+  Max:   0.0694 ms
+
+Bandwidth:
+  3343.2 GB/s (41.8% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-9503.qdstrm'
+[1/1] [0%                          ] layer7.nsys-rep[1/1] [0%                          ] layer7.nsys-rep[1/1] [==21%                       ] layer7.nsys-rep[1/1] [===23%                      ] layer7.nsys-rep[1/1] [====26%                     ] layer7.nsys-rep[1/1] [====27%                     ] layer7.nsys-rep[1/1] [====28%                     ] layer7.nsys-rep[1/1] [=====29%                    ] layer7.nsys-rep[1/1] [=====30%                    ] layer7.nsys-rep[1/1] [=====31%                    ] layer7.nsys-rep[1/1] [=====32%                    ] layer7.nsys-rep[1/1] [=======37%                  ] layer7.nsys-rep[1/1] [=======38%                  ] layer7.nsys-rep[1/1] [========40%                 ] layer7.nsys-rep[1/1] [========41%                 ] layer7.nsys-rep[1/1] [========42%                 ] layer7.nsys-rep[1/1] [=========43%                ] layer7.nsys-rep[1/1] [=========44%                ] layer7.nsys-rep[1/1] [=========45%                ] layer7.nsys-rep[1/1] [=========46%                ] layer7.nsys-rep[1/1] [==========47%               ] layer7.nsys-rep[1/1] [==========49%               ] layer7.nsys-rep[1/1] [============55%             ] layer7.nsys-rep[1/1] [=============58%            ] layer7.nsys-rep[1/1] [=============59%            ] layer7.nsys-rep[1/1] [=============60%            ] layer7.nsys-rep[1/1] [==============61%           ] layer7.nsys-rep[1/1] [==============62%           ] layer7.nsys-rep[1/1] [===============66%          ] layer7.nsys-rep[1/1] [==================76%       ] layer7.nsys-rep[1/1] [========================100%] layer7.nsys-rep[1/1] [========================100%] layer7.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer7.nsys-rep
+Finished at: Mon Feb  2 03:02:26 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer8 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 03:02:26 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 4, Tokens: 2048, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          8192
+  Hidden dim:      3072
+  Total elements:  25,165,824
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16
+  output:        [8192, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:        50.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          50.34 MB
+  Total write:         50.33 MB
+  Total:              100.67 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0441 ms
+  Std:   0.0055 ms
+  Min:   0.0405 ms
+  Max:   0.0832 ms
+
+Bandwidth:
+  2282.7 GB/s (28.5% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-b432.qdstrm'
+[1/1] [0%                          ] layer8.nsys-rep[1/1] [0%                          ] layer8.nsys-rep[1/1] [==21%                       ] layer8.nsys-rep[1/1] [===24%                      ] layer8.nsys-rep[1/1] [====26%                     ] layer8.nsys-rep[1/1] [====27%                     ] layer8.nsys-rep[1/1] [====28%                     ] layer8.nsys-rep[1/1] [=====29%                    ] layer8.nsys-rep[1/1] [=====30%                    ] layer8.nsys-rep[1/1] [=====31%                    ] layer8.nsys-rep[1/1] [=====32%                    ] layer8.nsys-rep[1/1] [======33%                   ] layer8.nsys-rep[1/1] [=======37%                  ] layer8.nsys-rep[1/1] [=======38%                  ] layer8.nsys-rep[1/1] [========40%                 ] layer8.nsys-rep[1/1] [========41%                 ] layer8.nsys-rep[1/1] [========42%                 ] layer8.nsys-rep[1/1] [=========43%                ] layer8.nsys-rep[1/1] [=========45%                ] layer8.nsys-rep[1/1] [=========46%                ] layer8.nsys-rep[1/1] [==========48%               ] layer8.nsys-rep[1/1] [==========49%               ] layer8.nsys-rep[1/1] [===========50%              ] layer8.nsys-rep[1/1] [============55%             ] layer8.nsys-rep[1/1] [============57%             ] layer8.nsys-rep[1/1] [=============58%            ] layer8.nsys-rep[1/1] [=============59%            ] layer8.nsys-rep[1/1] [=============60%            ] layer8.nsys-rep[1/1] [==============61%           ] layer8.nsys-rep[1/1] [==============62%           ] layer8.nsys-rep[1/1] [===============66%          ] layer8.nsys-rep[1/1] [==================76%       ] layer8.nsys-rep[1/1] [========================100%] layer8.nsys-rep[1/1] [========================100%] layer8.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer8.nsys-rep
+Finished at: Mon Feb  2 03:02:34 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer9 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:02:34 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 4, Tokens: 4096, Effective tokens: 16384
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          16384
+  Hidden dim:      3072
+  Total elements:  50,331,648
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [16384, 3072] torch.bfloat16
+  output:        [16384, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:         100.66 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:       100.66 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         100.67 MB
+  Total write:        100.66 MB
+  Total:              201.33 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0700 ms
+  Std:   0.0050 ms
+  Min:   0.0671 ms
+  Max:   0.1164 ms
+
+Bandwidth:
+  2877.9 GB/s (36.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-6581.qdstrm'
+[1/1] [0%                          ] layer9.nsys-rep[1/1] [0%                          ] layer9.nsys-rep[1/1] [==21%                       ] layer9.nsys-rep[1/1] [===23%                      ] layer9.nsys-rep[1/1] [====26%                     ] layer9.nsys-rep[1/1] [====27%                     ] layer9.nsys-rep[1/1] [====28%                     ] layer9.nsys-rep[1/1] [=====29%                    ] layer9.nsys-rep[1/1] [=====30%                    ] layer9.nsys-rep[1/1] [=====31%                    ] layer9.nsys-rep[1/1] [=====32%                    ] layer9.nsys-rep[1/1] [=======37%                  ] layer9.nsys-rep[1/1] [=======38%                  ] layer9.nsys-rep[1/1] [========40%                 ] layer9.nsys-rep[1/1] [========41%                 ] layer9.nsys-rep[1/1] [========42%                 ] layer9.nsys-rep[1/1] [=========43%                ] layer9.nsys-rep[1/1] [=========44%                ] layer9.nsys-rep[1/1] [=========45%                ] layer9.nsys-rep[1/1] [=========46%                ] layer9.nsys-rep[1/1] [==========47%               ] layer9.nsys-rep[1/1] [==========49%               ] layer9.nsys-rep[1/1] [============54%             ] layer9.nsys-rep[1/1] [============55%             ] layer9.nsys-rep[1/1] [=============58%            ] layer9.nsys-rep[1/1] [=============59%            ] layer9.nsys-rep[1/1] [=============60%            ] layer9.nsys-rep[1/1] [==============62%           ] layer9.nsys-rep[1/1] [===============65%          ] layer9.nsys-rep[1/1] [==================76%       ] layer9.nsys-rep[1/1] [========================100%] layer9.nsys-rep[1/1] [========================100%] layer9.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer9.nsys-rep
+Finished at: Mon Feb  2 03:02:43 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer10 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:02:43 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 4, Tokens: 8192, Effective tokens: 32768
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          32768
+  Hidden dim:      3072
+  Total elements:  100,663,296
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [32768, 3072] torch.bfloat16
+  output:        [32768, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:         201.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:       201.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         201.33 MB
+  Total write:        201.33 MB
+  Total:              402.66 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.1211 ms
+  Std:   0.0118 ms
+  Min:   0.1168 ms
+  Max:   0.2343 ms
+
+Bandwidth:
+  3324.1 GB/s (41.6% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-2aa0.qdstrm'
+[1/1] [0%                          ] layer10.nsys-rep[1/1] [0%                          ] layer10.nsys-rep[1/1] [==21%                       ] layer10.nsys-rep[1/1] [===24%                      ] layer10.nsys-rep[1/1] [====26%                     ] layer10.nsys-rep[1/1] [====27%                     ] layer10.nsys-rep[1/1] [====28%                     ] layer10.nsys-rep[1/1] [=====29%                    ] layer10.nsys-rep[1/1] [=====30%                    ] layer10.nsys-rep[1/1] [=====31%                    ] layer10.nsys-rep[1/1] [======33%                   ] layer10.nsys-rep[1/1] [=======37%                  ] layer10.nsys-rep[1/1] [=======38%                  ] layer10.nsys-rep[1/1] [========40%                 ] layer10.nsys-rep[1/1] [========41%                 ] layer10.nsys-rep[1/1] [========42%                 ] layer10.nsys-rep[1/1] [=========43%                ] layer10.nsys-rep[1/1] [=========44%                ] layer10.nsys-rep[1/1] [=========45%                ] layer10.nsys-rep[1/1] [==========47%               ] layer10.nsys-rep[1/1] [==========48%               ] layer10.nsys-rep[1/1] [==========49%               ] layer10.nsys-rep[1/1] [===========50%              ] layer10.nsys-rep[1/1] [============55%             ] layer10.nsys-rep[1/1] [============56%             ] layer10.nsys-rep[1/1] [============57%             ] layer10.nsys-rep[1/1] [=============58%            ] layer10.nsys-rep[1/1] [=============59%            ] layer10.nsys-rep[1/1] [=============60%            ] layer10.nsys-rep[1/1] [==============61%           ] layer10.nsys-rep[1/1] [==============62%           ] layer10.nsys-rep[1/1] [==============63%           ] layer10.nsys-rep[1/1] [===============66%          ] layer10.nsys-rep[1/1] [==================77%       ] layer10.nsys-rep[1/1] [========================100%] layer10.nsys-rep[1/1] [========================100%] layer10.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer10.nsys-rep
+Finished at: Mon Feb  2 03:02:52 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer11 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:02:52 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          65536
+  Hidden dim:      3072
+  Total elements:  201,326,592
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [65536, 3072] torch.bfloat16
+  output:        [65536, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:         402.65 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:       402.65 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         402.66 MB
+  Total write:        402.65 MB
+  Total:              805.31 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.2201 ms
+  Std:   0.0074 ms
+  Min:   0.2158 ms
+  Max:   0.2863 ms
+
+Bandwidth:
+  3658.7 GB/s (45.7% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-01e9.qdstrm'
+[1/1] [0%                          ] layer11.nsys-rep[1/1] [0%                          ] layer11.nsys-rep[1/1] [===22%                      ] layer11.nsys-rep[1/1] [===24%                      ] layer11.nsys-rep[1/1] [====26%                     ] layer11.nsys-rep[1/1] [====27%                     ] layer11.nsys-rep[1/1] [====28%                     ] layer11.nsys-rep[1/1] [=====29%                    ] layer11.nsys-rep[1/1] [=====31%                    ] layer11.nsys-rep[1/1] [=====32%                    ] layer11.nsys-rep[1/1] [======33%                   ] layer11.nsys-rep[1/1] [=======38%                  ] layer11.nsys-rep[1/1] [=======39%                  ] layer11.nsys-rep[1/1] [========41%                 ] layer11.nsys-rep[1/1] [========42%                 ] layer11.nsys-rep[1/1] [=========43%                ] layer11.nsys-rep[1/1] [=========44%                ] layer11.nsys-rep[1/1] [=========46%                ] layer11.nsys-rep[1/1] [==========47%               ] layer11.nsys-rep[1/1] [==========48%               ] layer11.nsys-rep[1/1] [==========49%               ] layer11.nsys-rep[1/1] [===========50%              ] layer11.nsys-rep[1/1] [============56%             ] layer11.nsys-rep[1/1] [=============58%            ] layer11.nsys-rep[1/1] [=============59%            ] layer11.nsys-rep[1/1] [==============62%           ] layer11.nsys-rep[1/1] [==============63%           ] layer11.nsys-rep[1/1] [===============66%          ] layer11.nsys-rep[1/1] [==================77%       ] layer11.nsys-rep[1/1] [========================100%] layer11.nsys-rep[1/1] [========================100%] layer11.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer11.nsys-rep
+Finished at: Mon Feb  2 03:03:01 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer12 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:03:01 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 16, Tokens: 8192, Effective tokens: 131072
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          131072
+  Hidden dim:      3072
+  Total elements:  402,653,184
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [131072, 3072] torch.bfloat16
+  output:        [131072, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:         805.31 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:       805.31 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         805.31 MB
+  Total write:        805.31 MB
+  Total:                1.61 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.4206 ms
+  Std:   0.0060 ms
+  Min:   0.4153 ms
+  Max:   0.4700 ms
+
+Bandwidth:
+  3829.3 GB/s (47.9% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-e79a.qdstrm'
+[1/1] [0%                          ] layer12.nsys-rep[1/1] [0%                          ] layer12.nsys-rep[1/1] [==20%                       ] layer12.nsys-rep[1/1] [===23%                      ] layer12.nsys-rep[1/1] [====25%                     ] layer12.nsys-rep[1/1] [====26%                     ] layer12.nsys-rep[1/1] [====27%                     ] layer12.nsys-rep[1/1] [====28%                     ] layer12.nsys-rep[1/1] [=====29%                    ] layer12.nsys-rep[1/1] [=====30%                    ] layer12.nsys-rep[1/1] [=====31%                    ] layer12.nsys-rep[1/1] [======35%                   ] layer12.nsys-rep[1/1] [=======36%                  ] layer12.nsys-rep[1/1] [=======38%                  ] layer12.nsys-rep[1/1] [=======39%                  ] layer12.nsys-rep[1/1] [========40%                 ] layer12.nsys-rep[1/1] [========41%                 ] layer12.nsys-rep[1/1] [=========43%                ] layer12.nsys-rep[1/1] [=========44%                ] layer12.nsys-rep[1/1] [=========45%                ] layer12.nsys-rep[1/1] [=========46%                ] layer12.nsys-rep[1/1] [==========47%               ] layer12.nsys-rep[1/1] [==========48%               ] layer12.nsys-rep[1/1] [============54%             ] layer12.nsys-rep[1/1] [============55%             ] layer12.nsys-rep[1/1] [=============58%            ] layer12.nsys-rep[1/1] [=============59%            ] layer12.nsys-rep[1/1] [=============60%            ] layer12.nsys-rep[1/1] [==============62%           ] layer12.nsys-rep[1/1] [===============65%          ] layer12.nsys-rep[1/1] [==================75%       ] layer12.nsys-rep[1/1] [========================100%] layer12.nsys-rep[1/1] [========================100%] layer12.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer12.nsys-rep
+Finished at: Mon Feb  2 03:03:11 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer13 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:03:11 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 64, Tokens: 4096, Effective tokens: 262144
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          262144
+  Hidden dim:      3072
+  Total elements:  805,306,368
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [262144, 3072] torch.bfloat16
+  output:        [262144, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:           1.61 GB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:         1.61 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           1.61 GB
+  Total write:          1.61 GB
+  Total:                3.22 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.8158 ms
+  Std:   0.0068 ms
+  Min:   0.8110 ms
+  Max:   0.8686 ms
+
+Bandwidth:
+  3948.8 GB/s (49.4% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-4a6b.qdstrm'
+[1/1] [0%                          ] layer13.nsys-rep[1/1] [0%                          ] layer13.nsys-rep[1/1] [==21%                       ] layer13.nsys-rep[1/1] [===24%                      ] layer13.nsys-rep[1/1] [====26%                     ] layer13.nsys-rep[1/1] [====27%                     ] layer13.nsys-rep[1/1] [====28%                     ] layer13.nsys-rep[1/1] [=====29%                    ] layer13.nsys-rep[1/1] [=====30%                    ] layer13.nsys-rep[1/1] [=====31%                    ] layer13.nsys-rep[1/1] [=====32%                    ] layer13.nsys-rep[1/1] [======33%                   ] layer13.nsys-rep[1/1] [=======38%                  ] layer13.nsys-rep[1/1] [=======39%                  ] layer13.nsys-rep[1/1] [========41%                 ] layer13.nsys-rep[1/1] [========42%                 ] layer13.nsys-rep[1/1] [=========43%                ] layer13.nsys-rep[1/1] [=========44%                ] layer13.nsys-rep[1/1] [=========45%                ] layer13.nsys-rep[1/1] [=========46%                ] layer13.nsys-rep[1/1] [==========47%               ] layer13.nsys-rep[1/1] [==========48%               ] layer13.nsys-rep[1/1] [===========50%              ] layer13.nsys-rep[1/1] [===========51%              ] layer13.nsys-rep[1/1] [============56%             ] layer13.nsys-rep[1/1] [============57%             ] layer13.nsys-rep[1/1] [=============58%            ] layer13.nsys-rep[1/1] [=============59%            ] layer13.nsys-rep[1/1] [==============61%           ] layer13.nsys-rep[1/1] [==============62%           ] layer13.nsys-rep[1/1] [==============63%           ] layer13.nsys-rep[1/1] [===============66%          ] layer13.nsys-rep[1/1] [==================77%       ] layer13.nsys-rep[1/1] [========================100%] layer13.nsys-rep[1/1] [========================100%] layer13.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer13.nsys-rep
+Finished at: Mon Feb  2 03:03:20 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer14 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:03:20 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 64, Tokens: 8192, Effective tokens: 524288
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          524288
+  Hidden dim:      3072
+  Total elements:  1,610,612,736
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [524288, 3072] torch.bfloat16
+  output:        [524288, 3072] torch.bfloat16
+  weight:        [3072] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:           3.22 GB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write output:         3.22 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           3.22 GB
+  Total write:          3.22 GB
+  Total:                6.44 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  1.6127 ms
+  Std:   0.0071 ms
+  Min:   1.6074 ms
+  Max:   1.6682 ms
+
+Bandwidth:
+  3994.8 GB/s (49.9% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-552c.qdstrm'
+[1/1] [0%                          ] layer14.nsys-rep[1/1] [0%                          ] layer14.nsys-rep[1/1] [===22%                      ] layer14.nsys-rep[1/1] [===24%                      ] layer14.nsys-rep[1/1] [====27%                     ] layer14.nsys-rep[1/1] [====28%                     ] layer14.nsys-rep[1/1] [=====29%                    ] layer14.nsys-rep[1/1] [=====30%                    ] layer14.nsys-rep[1/1] [=====31%                    ] layer14.nsys-rep[1/1] [=====32%                    ] layer14.nsys-rep[1/1] [======33%                   ] layer14.nsys-rep[1/1] [=======38%                  ] layer14.nsys-rep[1/1] [========40%                 ] layer14.nsys-rep[1/1] [========41%                 ] layer14.nsys-rep[1/1] [========42%                 ] layer14.nsys-rep[1/1] [=========43%                ] layer14.nsys-rep[1/1] [=========44%                ] layer14.nsys-rep[1/1] [=========45%                ] layer14.nsys-rep[1/1] [==========47%               ] layer14.nsys-rep[1/1] [==========48%               ] layer14.nsys-rep[1/1] [==========49%               ] layer14.nsys-rep[1/1] [===========50%              ] layer14.nsys-rep[1/1] [===========51%              ] layer14.nsys-rep[1/1] [============56%             ] layer14.nsys-rep[1/1] [=============58%            ] layer14.nsys-rep[1/1] [=============59%            ] layer14.nsys-rep[1/1] [=============60%            ] layer14.nsys-rep[1/1] [==============61%           ] layer14.nsys-rep[1/1] [==============62%           ] layer14.nsys-rep[1/1] [==============63%           ] layer14.nsys-rep[1/1] [===============67%          ] layer14.nsys-rep[1/1] [==================77%       ] layer14.nsys-rep[1/1] [========================100%] layer14.nsys-rep[1/1] [========================100%] layer14.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer14.nsys-rep
+Finished at: Mon Feb  2 03:03:28 UTC 2026
+
+========================================
+Running: nsys profile -o layer/layer15 python scripts/profile_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 03:03:28 UTC 2026
+----------------------------------------
+Profiling vLLM rms_norm kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          65536
+  Hidden dim:      8192
+  Total elements:  536,870,912
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [65536, 8192] torch.bfloat16
+  output:        [65536, 8192] torch.bfloat16
+  weight:        [8192] torch.bfloat16
+
+Operation: out = input / sqrt(mean(input^2) + eps) * weight
+
+Memory Traffic:
+  Read input:           1.07 GB (tokens x hidden_dim x 2)
+  Read weight:         16.38 KB (hidden_dim x 2, L2 cached)
+  Write output:         1.07 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           1.07 GB
+  Total write:          1.07 GB
+  Total:                2.15 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.3392 ms
+  Std:   0.0065 ms
+  Min:   0.3350 ms
+  Max:   0.3882 ms
+
+Bandwidth:
+  6330.6 GB/s (79.1% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-05d2.qdstrm'
+[1/1] [0%                          ] layer15.nsys-rep[1/1] [0%                          ] layer15.nsys-rep[1/1] [===22%                      ] layer15.nsys-rep[1/1] [===24%                      ] layer15.nsys-rep[1/1] [====26%                     ] layer15.nsys-rep[1/1] [====27%                     ] layer15.nsys-rep[1/1] [====28%                     ] layer15.nsys-rep[1/1] [=====29%                    ] layer15.nsys-rep[1/1] [=====30%                    ] layer15.nsys-rep[1/1] [=====31%                    ] layer15.nsys-rep[1/1] [=====32%                    ] layer15.nsys-rep[1/1] [======33%                   ] layer15.nsys-rep[1/1] [=======38%                  ] layer15.nsys-rep[1/1] [=======39%                  ] layer15.nsys-rep[1/1] [========41%                 ] layer15.nsys-rep[1/1] [========42%                 ] layer15.nsys-rep[1/1] [=========43%                ] layer15.nsys-rep[1/1] [=========44%                ] layer15.nsys-rep[1/1] [=========45%                ] layer15.nsys-rep[1/1] [=========46%                ] layer15.nsys-rep[1/1] [==========47%               ] layer15.nsys-rep[1/1] [==========48%               ] layer15.nsys-rep[1/1] [==========49%               ] layer15.nsys-rep[1/1] [===========50%              ] layer15.nsys-rep[1/1] [============55%             ] layer15.nsys-rep[1/1] [============56%             ] layer15.nsys-rep[1/1] [============57%             ] layer15.nsys-rep[1/1] [=============58%            ] layer15.nsys-rep[1/1] [=============59%            ] layer15.nsys-rep[1/1] [==============61%           ] layer15.nsys-rep[1/1] [==============62%           ] layer15.nsys-rep[1/1] [==============63%           ] layer15.nsys-rep[1/1] [===============66%          ] layer15.nsys-rep[1/1] [==================77%       ] layer15.nsys-rep[1/1] [========================100%] layer15.nsys-rep[1/1] [========================100%] layer15.nsys-rep
+Generated:
+    /home/samuel/vllm/layer/layer15.nsys-rep
+Finished at: Mon Feb  2 03:03:37 UTC 2026
+
+All runs completed successfully.
