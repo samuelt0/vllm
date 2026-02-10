@@ -1,0 +1,781 @@
+========================================
+Running: nsys profile -o quant/quant1 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 1024 --hidden-dim 3072
+Started at: Mon Feb  2 02:58:36 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 1024, Effective tokens: 1024
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      1024
+  Hidden dim (n):  3072
+  Total elements:  3,145,728
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [1024, 3072] torch.bfloat16
+  output:        [1024, 1536] uint8 (packed FP4)
+  output_scale:  [1024, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:           6.29 MB (tokens x hidden_dim x 2)
+  Write output:         1.57 MB (tokens x hidden_dim / 2)
+  Write scales:       196.61 KB (1024 x 48 x 4)
+  ------------------------------------
+  Total read:           6.29 MB
+  Total write:          1.77 MB
+  Total:                8.06 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0198 ms
+  Std:   0.0073 ms
+  Min:   0.0165 ms
+  Max:   0.0724 ms
+
+Bandwidth:
+  407.3 GB/s (5.1% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-2f55.qdstrm'
+[1/1] [0%                          ] quant1.nsys-rep[1/1] [0%                          ] quant1.nsys-rep[1/1] [===22%                      ] quant1.nsys-rep[1/1] [===24%                      ] quant1.nsys-rep[1/1] [====27%                     ] quant1.nsys-rep[1/1] [====28%                     ] quant1.nsys-rep[1/1] [=====29%                    ] quant1.nsys-rep[1/1] [=====30%                    ] quant1.nsys-rep[1/1] [=====31%                    ] quant1.nsys-rep[1/1] [=====32%                    ] quant1.nsys-rep[1/1] [======35%                   ] quant1.nsys-rep[1/1] [========40%                 ] quant1.nsys-rep[1/1] [========42%                 ] quant1.nsys-rep[1/1] [=========43%                ] quant1.nsys-rep[1/1] [=========44%                ] quant1.nsys-rep[1/1] [=========45%                ] quant1.nsys-rep[1/1] [=========46%                ] quant1.nsys-rep[1/1] [==========48%               ] quant1.nsys-rep[1/1] [==========49%               ] quant1.nsys-rep[1/1] [===========50%              ] quant1.nsys-rep[1/1] [===========51%              ] quant1.nsys-rep[1/1] [============54%             ] quant1.nsys-rep[1/1] [============55%             ] quant1.nsys-rep[1/1] [============56%             ] quant1.nsys-rep[1/1] [=============58%            ] quant1.nsys-rep[1/1] [=============59%            ] quant1.nsys-rep[1/1] [=============60%            ] quant1.nsys-rep[1/1] [==============61%           ] quant1.nsys-rep[1/1] [==============63%           ] quant1.nsys-rep[1/1] [==============64%           ] quant1.nsys-rep[1/1] [===============67%          ] quant1.nsys-rep[1/1] [==================77%       ] quant1.nsys-rep[1/1] [========================100%] quant1.nsys-rep[1/1] [========================100%] quant1.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant1.nsys-rep
+Finished at: Mon Feb  2 02:58:48 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant2 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 02:58:48 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 2048, Effective tokens: 2048
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      2048
+  Hidden dim (n):  3072
+  Total elements:  6,291,456
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [2048, 3072] torch.bfloat16
+  output:        [2048, 1536] uint8 (packed FP4)
+  output_scale:  [2048, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          12.58 MB (tokens x hidden_dim x 2)
+  Write output:         3.15 MB (tokens x hidden_dim / 2)
+  Write scales:       393.22 KB (2048 x 48 x 4)
+  ------------------------------------
+  Total read:          12.58 MB
+  Total write:          3.54 MB
+  Total:               16.12 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0192 ms
+  Std:   0.0053 ms
+  Min:   0.0156 ms
+  Max:   0.0556 ms
+
+Bandwidth:
+  840.8 GB/s (10.5% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-2676.qdstrm'
+[1/1] [0%                          ] quant2.nsys-rep[1/1] [0%                          ] quant2.nsys-rep[1/1] [==20%                       ] quant2.nsys-rep[1/1] [===22%                      ] quant2.nsys-rep[1/1] [===24%                      ] quant2.nsys-rep[1/1] [====25%                     ] quant2.nsys-rep[1/1] [====26%                     ] quant2.nsys-rep[1/1] [====27%                     ] quant2.nsys-rep[1/1] [====28%                     ] quant2.nsys-rep[1/1] [=====29%                    ] quant2.nsys-rep[1/1] [=====30%                    ] quant2.nsys-rep[1/1] [=====31%                    ] quant2.nsys-rep[1/1] [======35%                   ] quant2.nsys-rep[1/1] [=======36%                  ] quant2.nsys-rep[1/1] [=======37%                  ] quant2.nsys-rep[1/1] [=======38%                  ] quant2.nsys-rep[1/1] [=======39%                  ] quant2.nsys-rep[1/1] [========40%                 ] quant2.nsys-rep[1/1] [========41%                 ] quant2.nsys-rep[1/1] [========42%                 ] quant2.nsys-rep[1/1] [=========44%                ] quant2.nsys-rep[1/1] [=========45%                ] quant2.nsys-rep[1/1] [=========46%                ] quant2.nsys-rep[1/1] [==========47%               ] quant2.nsys-rep[1/1] [==========48%               ] quant2.nsys-rep[1/1] [===========53%              ] quant2.nsys-rep[1/1] [============55%             ] quant2.nsys-rep[1/1] [============57%             ] quant2.nsys-rep[1/1] [=============58%            ] quant2.nsys-rep[1/1] [=============59%            ] quant2.nsys-rep[1/1] [=============60%            ] quant2.nsys-rep[1/1] [==============61%           ] quant2.nsys-rep[1/1] [==============62%           ] quant2.nsys-rep[1/1] [===============65%          ] quant2.nsys-rep[1/1] [==================75%       ] quant2.nsys-rep[1/1] [========================100%] quant2.nsys-rep[1/1] [========================100%] quant2.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant2.nsys-rep
+Finished at: Mon Feb  2 02:58:56 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant3 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 02:58:56 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      4096
+  Hidden dim (n):  3072
+  Total elements:  12,582,912
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [4096, 3072] torch.bfloat16
+  output:        [4096, 1536] uint8 (packed FP4)
+  output_scale:  [4096, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          25.17 MB (tokens x hidden_dim x 2)
+  Write output:         6.29 MB (tokens x hidden_dim / 2)
+  Write scales:       786.43 KB (4096 x 48 x 4)
+  ------------------------------------
+  Total read:          25.17 MB
+  Total write:          7.08 MB
+  Total:               32.24 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0242 ms
+  Std:   0.0059 ms
+  Min:   0.0208 ms
+  Max:   0.0671 ms
+
+Bandwidth:
+  1329.7 GB/s (16.6% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-63a5.qdstrm'
+[1/1] [0%                          ] quant3.nsys-rep[1/1] [0%                          ] quant3.nsys-rep[1/1] [==21%                       ] quant3.nsys-rep[1/1] [===24%                      ] quant3.nsys-rep[1/1] [====26%                     ] quant3.nsys-rep[1/1] [====27%                     ] quant3.nsys-rep[1/1] [====28%                     ] quant3.nsys-rep[1/1] [=====29%                    ] quant3.nsys-rep[1/1] [=====31%                    ] quant3.nsys-rep[1/1] [=====32%                    ] quant3.nsys-rep[1/1] [======33%                   ] quant3.nsys-rep[1/1] [=======37%                  ] quant3.nsys-rep[1/1] [=======38%                  ] quant3.nsys-rep[1/1] [========40%                 ] quant3.nsys-rep[1/1] [========41%                 ] quant3.nsys-rep[1/1] [========42%                 ] quant3.nsys-rep[1/1] [=========43%                ] quant3.nsys-rep[1/1] [=========44%                ] quant3.nsys-rep[1/1] [=========45%                ] quant3.nsys-rep[1/1] [=========46%                ] quant3.nsys-rep[1/1] [==========47%               ] quant3.nsys-rep[1/1] [==========48%               ] quant3.nsys-rep[1/1] [==========49%               ] quant3.nsys-rep[1/1] [===========50%              ] quant3.nsys-rep[1/1] [============56%             ] quant3.nsys-rep[1/1] [=============58%            ] quant3.nsys-rep[1/1] [=============59%            ] quant3.nsys-rep[1/1] [=============60%            ] quant3.nsys-rep[1/1] [==============61%           ] quant3.nsys-rep[1/1] [==============62%           ] quant3.nsys-rep[1/1] [==============63%           ] quant3.nsys-rep[1/1] [===============66%          ] quant3.nsys-rep[1/1] [==================77%       ] quant3.nsys-rep[1/1] [========================100%] quant3.nsys-rep[1/1] [========================100%] quant3.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant3.nsys-rep
+Finished at: Mon Feb  2 02:59:05 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant4 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 02:59:05 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 8192, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      8192
+  Hidden dim (n):  3072
+  Total elements:  25,165,824
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16
+  output:        [8192, 1536] uint8 (packed FP4)
+  output_scale:  [8192, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Write output:        12.58 MB (tokens x hidden_dim / 2)
+  Write scales:         1.57 MB (8192 x 48 x 4)
+  ------------------------------------
+  Total read:          50.33 MB
+  Total write:         14.16 MB
+  Total:               64.49 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0333 ms
+  Std:   0.0102 ms
+  Min:   0.0283 ms
+  Max:   0.1172 ms
+
+Bandwidth:
+  1936.0 GB/s (24.2% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-072f.qdstrm'
+[1/1] [0%                          ] quant4.nsys-rep[1/1] [0%                          ] quant4.nsys-rep[1/1] [===22%                      ] quant4.nsys-rep[1/1] [===24%                      ] quant4.nsys-rep[1/1] [====26%                     ] quant4.nsys-rep[1/1] [====27%                     ] quant4.nsys-rep[1/1] [====28%                     ] quant4.nsys-rep[1/1] [=====29%                    ] quant4.nsys-rep[1/1] [=====30%                    ] quant4.nsys-rep[1/1] [=====31%                    ] quant4.nsys-rep[1/1] [=====32%                    ] quant4.nsys-rep[1/1] [======33%                   ] quant4.nsys-rep[1/1] [======34%                   ] quant4.nsys-rep[1/1] [=======39%                  ] quant4.nsys-rep[1/1] [========40%                 ] quant4.nsys-rep[1/1] [========41%                 ] quant4.nsys-rep[1/1] [========42%                 ] quant4.nsys-rep[1/1] [=========43%                ] quant4.nsys-rep[1/1] [=========44%                ] quant4.nsys-rep[1/1] [=========46%                ] quant4.nsys-rep[1/1] [==========47%               ] quant4.nsys-rep[1/1] [==========48%               ] quant4.nsys-rep[1/1] [==========49%               ] quant4.nsys-rep[1/1] [===========50%              ] quant4.nsys-rep[1/1] [===========51%              ] quant4.nsys-rep[1/1] [============54%             ] quant4.nsys-rep[1/1] [============56%             ] quant4.nsys-rep[1/1] [============57%             ] quant4.nsys-rep[1/1] [=============58%            ] quant4.nsys-rep[1/1] [=============59%            ] quant4.nsys-rep[1/1] [==============61%           ] quant4.nsys-rep[1/1] [==============62%           ] quant4.nsys-rep[1/1] [==============63%           ] quant4.nsys-rep[1/1] [===============66%          ] quant4.nsys-rep[1/1] [==================77%       ] quant4.nsys-rep[1/1] [========================100%] quant4.nsys-rep[1/1] [========================100%] quant4.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant4.nsys-rep
+Finished at: Mon Feb  2 02:59:13 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant5 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 2048
+Started at: Mon Feb  2 02:59:13 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 2048
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      4096
+  Hidden dim (n):  2048
+  Total elements:  8,388,608
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [4096, 2048] torch.bfloat16
+  output:        [4096, 1024] uint8 (packed FP4)
+  output_scale:  [4096, 32] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          16.78 MB (tokens x hidden_dim x 2)
+  Write output:         4.19 MB (tokens x hidden_dim / 2)
+  Write scales:       524.29 KB (4096 x 32 x 4)
+  ------------------------------------
+  Total read:          16.78 MB
+  Total write:          4.72 MB
+  Total:               21.50 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0238 ms
+  Std:   0.0080 ms
+  Min:   0.0194 ms
+  Max:   0.0753 ms
+
+Bandwidth:
+  902.3 GB/s (11.3% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-37db.qdstrm'
+[1/1] [0%                          ] quant5.nsys-rep[1/1] [0%                          ] quant5.nsys-rep[1/1] [===22%                      ] quant5.nsys-rep[1/1] [====25%                     ] quant5.nsys-rep[1/1] [====27%                     ] quant5.nsys-rep[1/1] [====28%                     ] quant5.nsys-rep[1/1] [=====29%                    ] quant5.nsys-rep[1/1] [=====30%                    ] quant5.nsys-rep[1/1] [=====31%                    ] quant5.nsys-rep[1/1] [=====32%                    ] quant5.nsys-rep[1/1] [======33%                   ] quant5.nsys-rep[1/1] [======34%                   ] quant5.nsys-rep[1/1] [=======38%                  ] quant5.nsys-rep[1/1] [=======39%                  ] quant5.nsys-rep[1/1] [========41%                 ] quant5.nsys-rep[1/1] [========42%                 ] quant5.nsys-rep[1/1] [=========43%                ] quant5.nsys-rep[1/1] [=========44%                ] quant5.nsys-rep[1/1] [=========45%                ] quant5.nsys-rep[1/1] [=========46%                ] quant5.nsys-rep[1/1] [==========47%               ] quant5.nsys-rep[1/1] [==========48%               ] quant5.nsys-rep[1/1] [==========49%               ] quant5.nsys-rep[1/1] [===========50%              ] quant5.nsys-rep[1/1] [===========51%              ] quant5.nsys-rep[1/1] [===========52%              ] quant5.nsys-rep[1/1] [============56%             ] quant5.nsys-rep[1/1] [=============58%            ] quant5.nsys-rep[1/1] [=============60%            ] quant5.nsys-rep[1/1] [==============61%           ] quant5.nsys-rep[1/1] [==============62%           ] quant5.nsys-rep[1/1] [==============63%           ] quant5.nsys-rep[1/1] [==============64%           ] quant5.nsys-rep[1/1] [===============67%          ] quant5.nsys-rep[1/1] [==================77%       ] quant5.nsys-rep[1/1] [========================100%] quant5.nsys-rep[1/1] [========================100%] quant5.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant5.nsys-rep
+Finished at: Mon Feb  2 02:59:22 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant6 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 4096
+Started at: Mon Feb  2 02:59:22 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 4096
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      4096
+  Hidden dim (n):  4096
+  Total elements:  16,777,216
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [4096, 4096] torch.bfloat16
+  output:        [4096, 2048] uint8 (packed FP4)
+  output_scale:  [4096, 64] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          33.55 MB (tokens x hidden_dim x 2)
+  Write output:         8.39 MB (tokens x hidden_dim / 2)
+  Write scales:         1.05 MB (4096 x 64 x 4)
+  ------------------------------------
+  Total read:          33.55 MB
+  Total write:          9.44 MB
+  Total:               42.99 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0261 ms
+  Std:   0.0070 ms
+  Min:   0.0222 ms
+  Max:   0.0772 ms
+
+Bandwidth:
+  1647.2 GB/s (20.6% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-5022.qdstrm'
+[1/1] [0%                          ] quant6.nsys-rep[1/1] [0%                          ] quant6.nsys-rep[1/1] [==20%                       ] quant6.nsys-rep[1/1] [===22%                      ] quant6.nsys-rep[1/1] [===24%                      ] quant6.nsys-rep[1/1] [====25%                     ] quant6.nsys-rep[1/1] [====26%                     ] quant6.nsys-rep[1/1] [====27%                     ] quant6.nsys-rep[1/1] [====28%                     ] quant6.nsys-rep[1/1] [=====29%                    ] quant6.nsys-rep[1/1] [=====31%                    ] quant6.nsys-rep[1/1] [======35%                   ] quant6.nsys-rep[1/1] [=======37%                  ] quant6.nsys-rep[1/1] [=======38%                  ] quant6.nsys-rep[1/1] [=======39%                  ] quant6.nsys-rep[1/1] [========40%                 ] quant6.nsys-rep[1/1] [========41%                 ] quant6.nsys-rep[1/1] [========42%                 ] quant6.nsys-rep[1/1] [=========44%                ] quant6.nsys-rep[1/1] [=========45%                ] quant6.nsys-rep[1/1] [=========46%                ] quant6.nsys-rep[1/1] [==========47%               ] quant6.nsys-rep[1/1] [===========53%              ] quant6.nsys-rep[1/1] [=============59%            ] quant6.nsys-rep[1/1] [=============60%            ] quant6.nsys-rep[1/1] [==============61%           ] quant6.nsys-rep[1/1] [==============62%           ] quant6.nsys-rep[1/1] [===============65%          ] quant6.nsys-rep[1/1] [==================75%       ] quant6.nsys-rep[1/1] [========================100%] quant6.nsys-rep[1/1] [========================100%] quant6.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant6.nsys-rep
+Finished at: Mon Feb  2 02:59:33 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant7 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 02:59:33 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      4096
+  Hidden dim (n):  8192
+  Total elements:  33,554,432
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [4096, 8192] torch.bfloat16
+  output:        [4096, 4096] uint8 (packed FP4)
+  output_scale:  [4096, 128] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          67.11 MB (tokens x hidden_dim x 2)
+  Write output:        16.78 MB (tokens x hidden_dim / 2)
+  Write scales:         2.10 MB (4096 x 128 x 4)
+  ------------------------------------
+  Total read:          67.11 MB
+  Total write:         18.87 MB
+  Total:               85.98 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0354 ms
+  Std:   0.0047 ms
+  Min:   0.0325 ms
+  Max:   0.0785 ms
+
+Bandwidth:
+  2428.7 GB/s (30.4% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-c2d4.qdstrm'
+[1/1] [0%                          ] quant7.nsys-rep[1/1] [0%                          ] quant7.nsys-rep[1/1] [==21%                       ] quant7.nsys-rep[1/1] [===24%                      ] quant7.nsys-rep[1/1] [====26%                     ] quant7.nsys-rep[1/1] [====27%                     ] quant7.nsys-rep[1/1] [====28%                     ] quant7.nsys-rep[1/1] [=====29%                    ] quant7.nsys-rep[1/1] [=====30%                    ] quant7.nsys-rep[1/1] [=====31%                    ] quant7.nsys-rep[1/1] [=====32%                    ] quant7.nsys-rep[1/1] [======33%                   ] quant7.nsys-rep[1/1] [=======38%                  ] quant7.nsys-rep[1/1] [=======39%                  ] quant7.nsys-rep[1/1] [========41%                 ] quant7.nsys-rep[1/1] [========42%                 ] quant7.nsys-rep[1/1] [=========43%                ] quant7.nsys-rep[1/1] [=========44%                ] quant7.nsys-rep[1/1] [=========45%                ] quant7.nsys-rep[1/1] [=========46%                ] quant7.nsys-rep[1/1] [==========47%               ] quant7.nsys-rep[1/1] [==========48%               ] quant7.nsys-rep[1/1] [===========50%              ] quant7.nsys-rep[1/1] [===========51%              ] quant7.nsys-rep[1/1] [============56%             ] quant7.nsys-rep[1/1] [=============58%            ] quant7.nsys-rep[1/1] [=============59%            ] quant7.nsys-rep[1/1] [=============60%            ] quant7.nsys-rep[1/1] [==============61%           ] quant7.nsys-rep[1/1] [==============62%           ] quant7.nsys-rep[1/1] [==============63%           ] quant7.nsys-rep[1/1] [===============66%          ] quant7.nsys-rep[1/1] [==================77%       ] quant7.nsys-rep[1/1] [========================100%] quant7.nsys-rep[1/1] [========================100%] quant7.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant7.nsys-rep
+Finished at: Mon Feb  2 02:59:41 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant8 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 02:59:41 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 4, Tokens: 2048, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      8192
+  Hidden dim (n):  3072
+  Total elements:  25,165,824
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16
+  output:        [8192, 1536] uint8 (packed FP4)
+  output_scale:  [8192, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Write output:        12.58 MB (tokens x hidden_dim / 2)
+  Write scales:         1.57 MB (8192 x 48 x 4)
+  ------------------------------------
+  Total read:          50.33 MB
+  Total write:         14.16 MB
+  Total:               64.49 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0327 ms
+  Std:   0.0070 ms
+  Min:   0.0289 ms
+  Max:   0.0853 ms
+
+Bandwidth:
+  1973.7 GB/s (24.7% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-044c.qdstrm'
+[1/1] [0%                          ] quant8.nsys-rep[1/1] [0%                          ] quant8.nsys-rep[1/1] [==20%                       ] quant8.nsys-rep[1/1] [===22%                      ] quant8.nsys-rep[1/1] [===24%                      ] quant8.nsys-rep[1/1] [====25%                     ] quant8.nsys-rep[1/1] [====26%                     ] quant8.nsys-rep[1/1] [====27%                     ] quant8.nsys-rep[1/1] [====28%                     ] quant8.nsys-rep[1/1] [=====29%                    ] quant8.nsys-rep[1/1] [=====30%                    ] quant8.nsys-rep[1/1] [======35%                   ] quant8.nsys-rep[1/1] [=======37%                  ] quant8.nsys-rep[1/1] [=======38%                  ] quant8.nsys-rep[1/1] [=======39%                  ] quant8.nsys-rep[1/1] [========40%                 ] quant8.nsys-rep[1/1] [========41%                 ] quant8.nsys-rep[1/1] [========42%                 ] quant8.nsys-rep[1/1] [=========43%                ] quant8.nsys-rep[1/1] [=========44%                ] quant8.nsys-rep[1/1] [=========46%                ] quant8.nsys-rep[1/1] [==========47%               ] quant8.nsys-rep[1/1] [===========52%              ] quant8.nsys-rep[1/1] [===========53%              ] quant8.nsys-rep[1/1] [=============59%            ] quant8.nsys-rep[1/1] [=============60%            ] quant8.nsys-rep[1/1] [==============61%           ] quant8.nsys-rep[1/1] [==============64%           ] quant8.nsys-rep[1/1] [=================74%        ] quant8.nsys-rep[1/1] [========================100%] quant8.nsys-rep[1/1] [========================100%] quant8.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant8.nsys-rep
+Finished at: Mon Feb  2 02:59:50 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant9 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 02:59:50 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 4, Tokens: 4096, Effective tokens: 16384
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      16384
+  Hidden dim (n):  3072
+  Total elements:  50,331,648
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [16384, 3072] torch.bfloat16
+  output:        [16384, 1536] uint8 (packed FP4)
+  output_scale:  [16384, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:         100.66 MB (tokens x hidden_dim x 2)
+  Write output:        25.17 MB (tokens x hidden_dim / 2)
+  Write scales:         3.15 MB (16384 x 48 x 4)
+  ------------------------------------
+  Total read:         100.66 MB
+  Total write:         28.31 MB
+  Total:              128.97 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0492 ms
+  Std:   0.0058 ms
+  Min:   0.0454 ms
+  Max:   0.0932 ms
+
+Bandwidth:
+  2618.9 GB/s (32.7% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-94f7.qdstrm'
+[1/1] [0%                          ] quant9.nsys-rep[1/1] [0%                          ] quant9.nsys-rep[1/1] [==21%                       ] quant9.nsys-rep[1/1] [===24%                      ] quant9.nsys-rep[1/1] [====26%                     ] quant9.nsys-rep[1/1] [====27%                     ] quant9.nsys-rep[1/1] [====28%                     ] quant9.nsys-rep[1/1] [=====29%                    ] quant9.nsys-rep[1/1] [=====31%                    ] quant9.nsys-rep[1/1] [=====32%                    ] quant9.nsys-rep[1/1] [======33%                   ] quant9.nsys-rep[1/1] [=======37%                  ] quant9.nsys-rep[1/1] [=======38%                  ] quant9.nsys-rep[1/1] [========40%                 ] quant9.nsys-rep[1/1] [========41%                 ] quant9.nsys-rep[1/1] [========42%                 ] quant9.nsys-rep[1/1] [=========43%                ] quant9.nsys-rep[1/1] [=========44%                ] quant9.nsys-rep[1/1] [=========46%                ] quant9.nsys-rep[1/1] [==========47%               ] quant9.nsys-rep[1/1] [==========48%               ] quant9.nsys-rep[1/1] [==========49%               ] quant9.nsys-rep[1/1] [===========50%              ] quant9.nsys-rep[1/1] [===========51%              ] quant9.nsys-rep[1/1] [============56%             ] quant9.nsys-rep[1/1] [============57%             ] quant9.nsys-rep[1/1] [=============59%            ] quant9.nsys-rep[1/1] [=============60%            ] quant9.nsys-rep[1/1] [==============61%           ] quant9.nsys-rep[1/1] [==============62%           ] quant9.nsys-rep[1/1] [==============63%           ] quant9.nsys-rep[1/1] [===============66%          ] quant9.nsys-rep[1/1] [==================77%       ] quant9.nsys-rep[1/1] [========================100%] quant9.nsys-rep[1/1] [========================100%] quant9.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant9.nsys-rep
+Finished at: Mon Feb  2 02:59:59 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant10 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 02:59:59 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 4, Tokens: 8192, Effective tokens: 32768
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      32768
+  Hidden dim (n):  3072
+  Total elements:  100,663,296
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [32768, 3072] torch.bfloat16
+  output:        [32768, 1536] uint8 (packed FP4)
+  output_scale:  [32768, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:         201.33 MB (tokens x hidden_dim x 2)
+  Write output:        50.33 MB (tokens x hidden_dim / 2)
+  Write scales:         6.29 MB (32768 x 48 x 4)
+  ------------------------------------
+  Total read:         201.33 MB
+  Total write:         56.62 MB
+  Total:              257.95 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0780 ms
+  Std:   0.0070 ms
+  Min:   0.0740 ms
+  Max:   0.1329 ms
+
+Bandwidth:
+  3306.9 GB/s (41.3% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-efee.qdstrm'
+[1/1] [0%                          ] quant10.nsys-rep[1/1] [0%                          ] quant10.nsys-rep[1/1] [==21%                       ] quant10.nsys-rep[1/1] [===23%                      ] quant10.nsys-rep[1/1] [====26%                     ] quant10.nsys-rep[1/1] [====27%                     ] quant10.nsys-rep[1/1] [====28%                     ] quant10.nsys-rep[1/1] [=====29%                    ] quant10.nsys-rep[1/1] [=====30%                    ] quant10.nsys-rep[1/1] [=====31%                    ] quant10.nsys-rep[1/1] [=====32%                    ] quant10.nsys-rep[1/1] [======33%                   ] quant10.nsys-rep[1/1] [=======37%                  ] quant10.nsys-rep[1/1] [=======38%                  ] quant10.nsys-rep[1/1] [========40%                 ] quant10.nsys-rep[1/1] [========41%                 ] quant10.nsys-rep[1/1] [========42%                 ] quant10.nsys-rep[1/1] [=========43%                ] quant10.nsys-rep[1/1] [=========44%                ] quant10.nsys-rep[1/1] [=========45%                ] quant10.nsys-rep[1/1] [=========46%                ] quant10.nsys-rep[1/1] [==========48%               ] quant10.nsys-rep[1/1] [==========49%               ] quant10.nsys-rep[1/1] [===========50%              ] quant10.nsys-rep[1/1] [===========51%              ] quant10.nsys-rep[1/1] [===========52%              ] quant10.nsys-rep[1/1] [============55%             ] quant10.nsys-rep[1/1] [=============58%            ] quant10.nsys-rep[1/1] [=============59%            ] quant10.nsys-rep[1/1] [=============60%            ] quant10.nsys-rep[1/1] [==============61%           ] quant10.nsys-rep[1/1] [==============62%           ] quant10.nsys-rep[1/1] [==============63%           ] quant10.nsys-rep[1/1] [===============66%          ] quant10.nsys-rep[1/1] [==================76%       ] quant10.nsys-rep[1/1] [========================100%] quant10.nsys-rep[1/1] [========================100%] quant10.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant10.nsys-rep
+Finished at: Mon Feb  2 03:00:10 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant11 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:00:10 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      65536
+  Hidden dim (n):  3072
+  Total elements:  201,326,592
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [65536, 3072] torch.bfloat16
+  output:        [65536, 1536] uint8 (packed FP4)
+  output_scale:  [65536, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:         402.65 MB (tokens x hidden_dim x 2)
+  Write output:       100.66 MB (tokens x hidden_dim / 2)
+  Write scales:        12.58 MB (65536 x 48 x 4)
+  ------------------------------------
+  Total read:         402.65 MB
+  Total write:        113.25 MB
+  Total:              515.90 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.1339 ms
+  Std:   0.0066 ms
+  Min:   0.1296 ms
+  Max:   0.1735 ms
+
+Bandwidth:
+  3853.7 GB/s (48.2% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-aec6.qdstrm'
+[1/1] [0%                          ] quant11.nsys-rep[1/1] [0%                          ] quant11.nsys-rep[1/1] [==21%                       ] quant11.nsys-rep[1/1] [===24%                      ] quant11.nsys-rep[1/1] [====26%                     ] quant11.nsys-rep[1/1] [====27%                     ] quant11.nsys-rep[1/1] [====28%                     ] quant11.nsys-rep[1/1] [=====29%                    ] quant11.nsys-rep[1/1] [=====30%                    ] quant11.nsys-rep[1/1] [=====31%                    ] quant11.nsys-rep[1/1] [=====32%                    ] quant11.nsys-rep[1/1] [======33%                   ] quant11.nsys-rep[1/1] [=======38%                  ] quant11.nsys-rep[1/1] [=======39%                  ] quant11.nsys-rep[1/1] [========41%                 ] quant11.nsys-rep[1/1] [========42%                 ] quant11.nsys-rep[1/1] [=========43%                ] quant11.nsys-rep[1/1] [=========44%                ] quant11.nsys-rep[1/1] [=========45%                ] quant11.nsys-rep[1/1] [=========46%                ] quant11.nsys-rep[1/1] [==========47%               ] quant11.nsys-rep[1/1] [==========48%               ] quant11.nsys-rep[1/1] [===========50%              ] quant11.nsys-rep[1/1] [============55%             ] quant11.nsys-rep[1/1] [============56%             ] quant11.nsys-rep[1/1] [=============58%            ] quant11.nsys-rep[1/1] [=============59%            ] quant11.nsys-rep[1/1] [=============60%            ] quant11.nsys-rep[1/1] [==============61%           ] quant11.nsys-rep[1/1] [==============62%           ] quant11.nsys-rep[1/1] [==============63%           ] quant11.nsys-rep[1/1] [===============66%          ] quant11.nsys-rep[1/1] [==================77%       ] quant11.nsys-rep[1/1] [========================100%] quant11.nsys-rep[1/1] [========================100%] quant11.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant11.nsys-rep
+Finished at: Mon Feb  2 03:00:18 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant12 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:00:18 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 16, Tokens: 8192, Effective tokens: 131072
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      131072
+  Hidden dim (n):  3072
+  Total elements:  402,653,184
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [131072, 3072] torch.bfloat16
+  output:        [131072, 1536] uint8 (packed FP4)
+  output_scale:  [131072, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:         805.31 MB (tokens x hidden_dim x 2)
+  Write output:       201.33 MB (tokens x hidden_dim / 2)
+  Write scales:        25.17 MB (131072 x 48 x 4)
+  ------------------------------------
+  Total read:         805.31 MB
+  Total write:        226.49 MB
+  Total:                1.03 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.2457 ms
+  Std:   0.0051 ms
+  Min:   0.2409 ms
+  Max:   0.2914 ms
+
+Bandwidth:
+  4199.4 GB/s (52.5% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-5b03.qdstrm'
+[1/1] [0%                          ] quant12.nsys-rep[1/1] [0%                          ] quant12.nsys-rep[1/1] [==21%                       ] quant12.nsys-rep[1/1] [===23%                      ] quant12.nsys-rep[1/1] [====26%                     ] quant12.nsys-rep[1/1] [====27%                     ] quant12.nsys-rep[1/1] [====28%                     ] quant12.nsys-rep[1/1] [=====29%                    ] quant12.nsys-rep[1/1] [=====30%                    ] quant12.nsys-rep[1/1] [=====31%                    ] quant12.nsys-rep[1/1] [=====32%                    ] quant12.nsys-rep[1/1] [=======38%                  ] quant12.nsys-rep[1/1] [========40%                 ] quant12.nsys-rep[1/1] [========41%                 ] quant12.nsys-rep[1/1] [========42%                 ] quant12.nsys-rep[1/1] [=========43%                ] quant12.nsys-rep[1/1] [=========45%                ] quant12.nsys-rep[1/1] [=========46%                ] quant12.nsys-rep[1/1] [==========47%               ] quant12.nsys-rep[1/1] [==========49%               ] quant12.nsys-rep[1/1] [============55%             ] quant12.nsys-rep[1/1] [=============58%            ] quant12.nsys-rep[1/1] [=============59%            ] quant12.nsys-rep[1/1] [=============60%            ] quant12.nsys-rep[1/1] [==============62%           ] quant12.nsys-rep[1/1] [===============66%          ] quant12.nsys-rep[1/1] [==================76%       ] quant12.nsys-rep[1/1] [========================100%] quant12.nsys-rep[1/1] [========================100%] quant12.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant12.nsys-rep
+Finished at: Mon Feb  2 03:00:29 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant13 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:00:29 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 64, Tokens: 4096, Effective tokens: 262144
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      262144
+  Hidden dim (n):  3072
+  Total elements:  805,306,368
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [262144, 3072] torch.bfloat16
+  output:        [262144, 1536] uint8 (packed FP4)
+  output_scale:  [262144, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:           1.61 GB (tokens x hidden_dim x 2)
+  Write output:       402.65 MB (tokens x hidden_dim / 2)
+  Write scales:        50.33 MB (262144 x 48 x 4)
+  ------------------------------------
+  Total read:           1.61 GB
+  Total write:        452.98 MB
+  Total:                2.06 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.4700 ms
+  Std:   0.0067 ms
+  Min:   0.4641 ms
+  Max:   0.5208 ms
+
+Bandwidth:
+  4390.7 GB/s (54.9% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-51bc.qdstrm'
+[1/1] [0%                          ] quant13.nsys-rep[1/1] [0%                          ] quant13.nsys-rep[1/1] [==21%                       ] quant13.nsys-rep[1/1] [===24%                      ] quant13.nsys-rep[1/1] [====26%                     ] quant13.nsys-rep[1/1] [====27%                     ] quant13.nsys-rep[1/1] [====28%                     ] quant13.nsys-rep[1/1] [=====29%                    ] quant13.nsys-rep[1/1] [=====31%                    ] quant13.nsys-rep[1/1] [=====32%                    ] quant13.nsys-rep[1/1] [======33%                   ] quant13.nsys-rep[1/1] [=======37%                  ] quant13.nsys-rep[1/1] [=======38%                  ] quant13.nsys-rep[1/1] [========40%                 ] quant13.nsys-rep[1/1] [========41%                 ] quant13.nsys-rep[1/1] [========42%                 ] quant13.nsys-rep[1/1] [=========43%                ] quant13.nsys-rep[1/1] [=========44%                ] quant13.nsys-rep[1/1] [=========46%                ] quant13.nsys-rep[1/1] [==========47%               ] quant13.nsys-rep[1/1] [==========48%               ] quant13.nsys-rep[1/1] [===========50%              ] quant13.nsys-rep[1/1] [============56%             ] quant13.nsys-rep[1/1] [=============58%            ] quant13.nsys-rep[1/1] [=============59%            ] quant13.nsys-rep[1/1] [=============60%            ] quant13.nsys-rep[1/1] [==============61%           ] quant13.nsys-rep[1/1] [==============62%           ] quant13.nsys-rep[1/1] [==============63%           ] quant13.nsys-rep[1/1] [===============66%          ] quant13.nsys-rep[1/1] [==================77%       ] quant13.nsys-rep[1/1] [========================100%] quant13.nsys-rep[1/1] [========================100%] quant13.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant13.nsys-rep
+Finished at: Mon Feb  2 03:00:37 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant14 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:00:37 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 64, Tokens: 8192, Effective tokens: 524288
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      524288
+  Hidden dim (n):  3072
+  Total elements:  1,610,612,736
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [524288, 3072] torch.bfloat16
+  output:        [524288, 1536] uint8 (packed FP4)
+  output_scale:  [524288, 48] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:           3.22 GB (tokens x hidden_dim x 2)
+  Write output:       805.31 MB (tokens x hidden_dim / 2)
+  Write scales:       100.66 MB (524288 x 48 x 4)
+  ------------------------------------
+  Total read:           3.22 GB
+  Total write:        905.97 MB
+  Total:                4.13 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.9179 ms
+  Std:   0.0112 ms
+  Min:   0.9130 ms
+  Max:   1.0245 ms
+
+Bandwidth:
+  4496.4 GB/s (56.2% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-0903.qdstrm'
+[1/1] [0%                          ] quant14.nsys-rep[1/1] [0%                          ] quant14.nsys-rep[1/1] [==21%                       ] quant14.nsys-rep[1/1] [===23%                      ] quant14.nsys-rep[1/1] [====25%                     ] quant14.nsys-rep[1/1] [====26%                     ] quant14.nsys-rep[1/1] [====27%                     ] quant14.nsys-rep[1/1] [====28%                     ] quant14.nsys-rep[1/1] [=====29%                    ] quant14.nsys-rep[1/1] [=====30%                    ] quant14.nsys-rep[1/1] [=====31%                    ] quant14.nsys-rep[1/1] [======35%                   ] quant14.nsys-rep[1/1] [=======36%                  ] quant14.nsys-rep[1/1] [=======38%                  ] quant14.nsys-rep[1/1] [=======39%                  ] quant14.nsys-rep[1/1] [========40%                 ] quant14.nsys-rep[1/1] [========41%                 ] quant14.nsys-rep[1/1] [========42%                 ] quant14.nsys-rep[1/1] [=========43%                ] quant14.nsys-rep[1/1] [=========44%                ] quant14.nsys-rep[1/1] [=========45%                ] quant14.nsys-rep[1/1] [=========46%                ] quant14.nsys-rep[1/1] [==========47%               ] quant14.nsys-rep[1/1] [==========48%               ] quant14.nsys-rep[1/1] [============55%             ] quant14.nsys-rep[1/1] [=============59%            ] quant14.nsys-rep[1/1] [=============60%            ] quant14.nsys-rep[1/1] [==============61%           ] quant14.nsys-rep[1/1] [==============62%           ] quant14.nsys-rep[1/1] [===============65%          ] quant14.nsys-rep[1/1] [==================75%       ] quant14.nsys-rep[1/1] [========================100%] quant14.nsys-rep[1/1] [========================100%] quant14.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant14.nsys-rep
+Finished at: Mon Feb  2 03:00:46 UTC 2026
+
+========================================
+Running: nsys profile -o quant/quant15 python scripts/profile_fp4_quant_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 03:00:46 UTC 2026
+----------------------------------------
+Profiling vLLM scaled_fp4_quant kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+scaled_fp4_quant Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens (m):      65536
+  Hidden dim (n):  8192
+  Total elements:  536,870,912
+  Input type:      torch.bfloat16 (2 bytes/element)
+  Output type:     FP4 (E2M1, packed 2 per byte)
+
+Tensor Shapes:
+  input:         [65536, 8192] torch.bfloat16
+  output:        [65536, 4096] uint8 (packed FP4)
+  output_scale:  [65536, 128] int32 (swizzled fp8 scales)
+
+Operation: Quantize bf16 to FP4 with per-16-element block scaling
+
+Memory Traffic:
+  Read input:           1.07 GB (tokens x hidden_dim x 2)
+  Write output:       268.44 MB (tokens x hidden_dim / 2)
+  Write scales:        33.55 MB (65536 x 128 x 4)
+  ------------------------------------
+  Total read:           1.07 GB
+  Total write:        301.99 MB
+  Total:                1.38 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.2832 ms
+  Std:   0.0072 ms
+  Min:   0.2775 ms
+  Max:   0.3388 ms
+
+Bandwidth:
+  4857.2 GB/s (60.7% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-4ff7.qdstrm'
+[1/1] [0%                          ] quant15.nsys-rep[1/1] [0%                          ] quant15.nsys-rep[1/1] [==20%                       ] quant15.nsys-rep[1/1] [===22%                      ] quant15.nsys-rep[1/1] [===24%                      ] quant15.nsys-rep[1/1] [====25%                     ] quant15.nsys-rep[1/1] [====26%                     ] quant15.nsys-rep[1/1] [====27%                     ] quant15.nsys-rep[1/1] [====28%                     ] quant15.nsys-rep[1/1] [=====29%                    ] quant15.nsys-rep[1/1] [=====30%                    ] quant15.nsys-rep[1/1] [======35%                   ] quant15.nsys-rep[1/1] [=======36%                  ] quant15.nsys-rep[1/1] [=======37%                  ] quant15.nsys-rep[1/1] [=======38%                  ] quant15.nsys-rep[1/1] [=======39%                  ] quant15.nsys-rep[1/1] [========40%                 ] quant15.nsys-rep[1/1] [========41%                 ] quant15.nsys-rep[1/1] [=========43%                ] quant15.nsys-rep[1/1] [=========44%                ] quant15.nsys-rep[1/1] [=========45%                ] quant15.nsys-rep[1/1] [=========46%                ] quant15.nsys-rep[1/1] [==========47%               ] quant15.nsys-rep[1/1] [===========53%              ] quant15.nsys-rep[1/1] [============54%             ] quant15.nsys-rep[1/1] [============55%             ] quant15.nsys-rep[1/1] [==============61%           ] quant15.nsys-rep[1/1] [==============62%           ] quant15.nsys-rep[1/1] [===============65%          ] quant15.nsys-rep[1/1] [==================75%       ] quant15.nsys-rep[1/1] [========================100%] quant15.nsys-rep[1/1] [========================100%] quant15.nsys-rep
+Generated:
+    /home/samuel/vllm/quant/quant15.nsys-rep
+Finished at: Mon Feb  2 03:00:57 UTC 2026
+
+All runs completed successfully.

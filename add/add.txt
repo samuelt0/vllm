@@ -1,0 +1,841 @@
+========================================
+Running: nsys profile -o add/add1 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 1024 --hidden-dim 3072
+Started at: Mon Feb  2 03:52:35 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 1024, Effective tokens: 1024
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          1024
+  Hidden dim:      3072
+  Total elements:  3,145,728
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [1024, 3072] torch.bfloat16 (in-place output)
+  residual:      [1024, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:           6.29 MB (tokens x hidden_dim x 2)
+  Read residual:        6.29 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:          6.29 MB (tokens x hidden_dim x 2)
+  Write residual:       6.29 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          12.59 MB
+  Total write:         12.58 MB
+  Total:               25.17 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0204 ms
+  Std:   0.0051 ms
+  Min:   0.0169 ms
+  Max:   0.0604 ms
+
+Bandwidth:
+  1231.2 GB/s (15.4% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-8f62.qdstrm'
+[1/1] [0%                          ] add1.nsys-rep[1/1] [0%                          ] add1.nsys-rep[1/1] [==19%                       ] add1.nsys-rep[1/1] [===22%                      ] add1.nsys-rep[1/1] [===24%                      ] add1.nsys-rep[1/1] [====25%                     ] add1.nsys-rep[1/1] [====26%                     ] add1.nsys-rep[1/1] [====27%                     ] add1.nsys-rep[1/1] [====28%                     ] add1.nsys-rep[1/1] [=====29%                    ] add1.nsys-rep[1/1] [=====30%                    ] add1.nsys-rep[1/1] [=====31%                    ] add1.nsys-rep[1/1] [======35%                   ] add1.nsys-rep[1/1] [=======36%                  ] add1.nsys-rep[1/1] [=======38%                  ] add1.nsys-rep[1/1] [=======39%                  ] add1.nsys-rep[1/1] [========40%                 ] add1.nsys-rep[1/1] [========41%                 ] add1.nsys-rep[1/1] [========42%                 ] add1.nsys-rep[1/1] [=========43%                ] add1.nsys-rep[1/1] [=========44%                ] add1.nsys-rep[1/1] [=========45%                ] add1.nsys-rep[1/1] [=========46%                ] add1.nsys-rep[1/1] [==========47%               ] add1.nsys-rep[1/1] [===========51%              ] add1.nsys-rep[1/1] [===========52%              ] add1.nsys-rep[1/1] [===========53%              ] add1.nsys-rep[1/1] [============54%             ] add1.nsys-rep[1/1] [============55%             ] add1.nsys-rep[1/1] [============56%             ] add1.nsys-rep[1/1] [============57%             ] add1.nsys-rep[1/1] [=============58%            ] add1.nsys-rep[1/1] [==============61%           ] add1.nsys-rep[1/1] [==================77%       ] add1.nsys-rep[1/1] [========================100%] add1.nsys-rep[1/1] [========================100%] add1.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add1.nsys-rep
+Finished at: Mon Feb  2 03:52:45 UTC 2026
+
+========================================
+Running: nsys profile -o add/add2 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 03:52:45 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 2048, Effective tokens: 2048
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          2048
+  Hidden dim:      3072
+  Total elements:  6,291,456
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [2048, 3072] torch.bfloat16 (in-place output)
+  residual:      [2048, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          12.58 MB (tokens x hidden_dim x 2)
+  Read residual:       12.58 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:         12.58 MB (tokens x hidden_dim x 2)
+  Write residual:      12.58 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          25.17 MB
+  Total write:         25.17 MB
+  Total:               50.34 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0274 ms
+  Std:   0.0110 ms
+  Min:   0.0231 ms
+  Max:   0.1328 ms
+
+Bandwidth:
+  1838.7 GB/s (23.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-7712.qdstrm'
+[1/1] [0%                          ] add2.nsys-rep[1/1] [0%                          ] add2.nsys-rep[1/1] [==19%                       ] add2.nsys-rep[1/1] [===22%                      ] add2.nsys-rep[1/1] [===24%                      ] add2.nsys-rep[1/1] [====25%                     ] add2.nsys-rep[1/1] [====26%                     ] add2.nsys-rep[1/1] [====27%                     ] add2.nsys-rep[1/1] [====28%                     ] add2.nsys-rep[1/1] [=====29%                    ] add2.nsys-rep[1/1] [=====31%                    ] add2.nsys-rep[1/1] [======35%                   ] add2.nsys-rep[1/1] [=======36%                  ] add2.nsys-rep[1/1] [=======38%                  ] add2.nsys-rep[1/1] [=======39%                  ] add2.nsys-rep[1/1] [========40%                 ] add2.nsys-rep[1/1] [========41%                 ] add2.nsys-rep[1/1] [========42%                 ] add2.nsys-rep[1/1] [=========43%                ] add2.nsys-rep[1/1] [=========44%                ] add2.nsys-rep[1/1] [=========45%                ] add2.nsys-rep[1/1] [=========46%                ] add2.nsys-rep[1/1] [==========47%               ] add2.nsys-rep[1/1] [===========51%              ] add2.nsys-rep[1/1] [===========52%              ] add2.nsys-rep[1/1] [===========53%              ] add2.nsys-rep[1/1] [============55%             ] add2.nsys-rep[1/1] [============56%             ] add2.nsys-rep[1/1] [============57%             ] add2.nsys-rep[1/1] [=============58%            ] add2.nsys-rep[1/1] [==============61%           ] add2.nsys-rep[1/1] [==================78%       ] add2.nsys-rep[1/1] [========================100%] add2.nsys-rep[1/1] [========================100%] add2.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add2.nsys-rep
+Finished at: Mon Feb  2 03:52:54 UTC 2026
+
+========================================
+Running: nsys profile -o add/add3 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:52:54 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      3072
+  Total elements:  12,582,912
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 3072] torch.bfloat16 (in-place output)
+  residual:      [4096, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          25.17 MB (tokens x hidden_dim x 2)
+  Read residual:       25.17 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:         25.17 MB (tokens x hidden_dim x 2)
+  Write residual:      25.17 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          50.34 MB
+  Total write:         50.33 MB
+  Total:              100.67 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0371 ms
+  Std:   0.0059 ms
+  Min:   0.0331 ms
+  Max:   0.0761 ms
+
+Bandwidth:
+  2716.8 GB/s (34.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-0055.qdstrm'
+[1/1] [0%                          ] add3.nsys-rep[1/1] [0%                          ] add3.nsys-rep[1/1] [==19%                       ] add3.nsys-rep[1/1] [==21%                       ] add3.nsys-rep[1/1] [===24%                      ] add3.nsys-rep[1/1] [====25%                     ] add3.nsys-rep[1/1] [====26%                     ] add3.nsys-rep[1/1] [====27%                     ] add3.nsys-rep[1/1] [====28%                     ] add3.nsys-rep[1/1] [=====29%                    ] add3.nsys-rep[1/1] [======34%                   ] add3.nsys-rep[1/1] [=======36%                  ] add3.nsys-rep[1/1] [=======37%                  ] add3.nsys-rep[1/1] [=======38%                  ] add3.nsys-rep[1/1] [=======39%                  ] add3.nsys-rep[1/1] [========41%                 ] add3.nsys-rep[1/1] [========42%                 ] add3.nsys-rep[1/1] [=========43%                ] add3.nsys-rep[1/1] [=========45%                ] add3.nsys-rep[1/1] [===========51%              ] add3.nsys-rep[1/1] [===========53%              ] add3.nsys-rep[1/1] [============55%             ] add3.nsys-rep[1/1] [============56%             ] add3.nsys-rep[1/1] [============57%             ] add3.nsys-rep[1/1] [=============58%            ] add3.nsys-rep[1/1] [==============61%           ] add3.nsys-rep[1/1] [==================77%       ] add3.nsys-rep[1/1] [========================100%] add3.nsys-rep[1/1] [========================100%] add3.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add3.nsys-rep
+Finished at: Mon Feb  2 03:53:02 UTC 2026
+
+========================================
+Running: nsys profile -o add/add4 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:53:02 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 8192, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          8192
+  Hidden dim:      3072
+  Total elements:  25,165,824
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16 (in-place output)
+  residual:      [8192, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Read residual:       50.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:         50.33 MB (tokens x hidden_dim x 2)
+  Write residual:      50.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         100.67 MB
+  Total write:        100.66 MB
+  Total:              201.33 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0542 ms
+  Std:   0.0057 ms
+  Min:   0.0503 ms
+  Max:   0.1014 ms
+
+Bandwidth:
+  3713.2 GB/s (46.4% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-f63d.qdstrm'
+[1/1] [0%                          ] add4.nsys-rep[1/1] [0%                          ] add4.nsys-rep[1/1] [==18%                       ] add4.nsys-rep[1/1] [==20%                       ] add4.nsys-rep[1/1] [===22%                      ] add4.nsys-rep[1/1] [===23%                      ] add4.nsys-rep[1/1] [===24%                      ] add4.nsys-rep[1/1] [====25%                     ] add4.nsys-rep[1/1] [====26%                     ] add4.nsys-rep[1/1] [====27%                     ] add4.nsys-rep[1/1] [====28%                     ] add4.nsys-rep[1/1] [=====32%                    ] add4.nsys-rep[1/1] [======34%                   ] add4.nsys-rep[1/1] [======35%                   ] add4.nsys-rep[1/1] [=======36%                  ] add4.nsys-rep[1/1] [=======37%                  ] add4.nsys-rep[1/1] [=======38%                  ] add4.nsys-rep[1/1] [=======39%                  ] add4.nsys-rep[1/1] [========40%                 ] add4.nsys-rep[1/1] [========42%                 ] add4.nsys-rep[1/1] [=========43%                ] add4.nsys-rep[1/1] [==========49%               ] add4.nsys-rep[1/1] [===========50%              ] add4.nsys-rep[1/1] [============57%             ] add4.nsys-rep[1/1] [=============60%            ] add4.nsys-rep[1/1] [==================75%       ] add4.nsys-rep[1/1] [========================100%] add4.nsys-rep[1/1] [========================100%] add4.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add4.nsys-rep
+Finished at: Mon Feb  2 03:53:12 UTC 2026
+
+========================================
+Running: nsys profile -o add/add5 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 2048
+Started at: Mon Feb  2 03:53:12 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 2048
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      2048
+  Total elements:  8,388,608
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 2048] torch.bfloat16 (in-place output)
+  residual:      [4096, 2048] torch.bfloat16 (in-place updated)
+  weight:        [2048] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          16.78 MB (tokens x hidden_dim x 2)
+  Read residual:       16.78 MB (tokens x hidden_dim x 2)
+  Read weight:          4.10 KB (hidden_dim x 2, L2 cached)
+  Write input:         16.78 MB (tokens x hidden_dim x 2)
+  Write residual:      16.78 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          33.56 MB
+  Total write:         33.55 MB
+  Total:               67.11 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0298 ms
+  Std:   0.0058 ms
+  Min:   0.0259 ms
+  Max:   0.0766 ms
+
+Bandwidth:
+  2250.3 GB/s (28.1% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-96bc.qdstrm'
+[1/1] [0%                          ] add5.nsys-rep[1/1] [0%                          ] add5.nsys-rep[1/1] [==19%                       ] add5.nsys-rep[1/1] [===22%                      ] add5.nsys-rep[1/1] [===24%                      ] add5.nsys-rep[1/1] [====25%                     ] add5.nsys-rep[1/1] [====26%                     ] add5.nsys-rep[1/1] [====27%                     ] add5.nsys-rep[1/1] [====28%                     ] add5.nsys-rep[1/1] [=====29%                    ] add5.nsys-rep[1/1] [=====30%                    ] add5.nsys-rep[1/1] [======34%                   ] add5.nsys-rep[1/1] [======35%                   ] add5.nsys-rep[1/1] [=======37%                  ] add5.nsys-rep[1/1] [=======38%                  ] add5.nsys-rep[1/1] [=======39%                  ] add5.nsys-rep[1/1] [========40%                 ] add5.nsys-rep[1/1] [========42%                 ] add5.nsys-rep[1/1] [=========43%                ] add5.nsys-rep[1/1] [=========44%                ] add5.nsys-rep[1/1] [=========45%                ] add5.nsys-rep[1/1] [==========47%               ] add5.nsys-rep[1/1] [===========50%              ] add5.nsys-rep[1/1] [===========51%              ] add5.nsys-rep[1/1] [===========53%              ] add5.nsys-rep[1/1] [============54%             ] add5.nsys-rep[1/1] [============56%             ] add5.nsys-rep[1/1] [============57%             ] add5.nsys-rep[1/1] [=============58%            ] add5.nsys-rep[1/1] [==============61%           ] add5.nsys-rep[1/1] [==================77%       ] add5.nsys-rep[1/1] [========================100%] add5.nsys-rep[1/1] [========================100%] add5.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add5.nsys-rep
+Finished at: Mon Feb  2 03:53:22 UTC 2026
+
+========================================
+Running: nsys profile -o add/add6 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 4096
+Started at: Mon Feb  2 03:53:22 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 4096
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      4096
+  Total elements:  16,777,216
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 4096] torch.bfloat16 (in-place output)
+  residual:      [4096, 4096] torch.bfloat16 (in-place updated)
+  weight:        [4096] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          33.55 MB (tokens x hidden_dim x 2)
+  Read residual:       33.55 MB (tokens x hidden_dim x 2)
+  Read weight:          8.19 KB (hidden_dim x 2, L2 cached)
+  Write input:         33.55 MB (tokens x hidden_dim x 2)
+  Write residual:      33.55 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:          67.12 MB
+  Total write:         67.11 MB
+  Total:              134.23 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0417 ms
+  Std:   0.0103 ms
+  Min:   0.0382 ms
+  Max:   0.1411 ms
+
+Bandwidth:
+  3221.3 GB/s (40.3% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-d811.qdstrm'
+[1/1] [0%                          ] add6.nsys-rep[1/1] [0%                          ] add6.nsys-rep[1/1] [5%                          ] add6.nsys-rep[1/1] [====25%                     ] add6.nsys-rep[1/1] [====26%                     ] add6.nsys-rep[1/1] [====27%                     ] add6.nsys-rep[1/1] [=====29%                    ] add6.nsys-rep[1/1] [=====30%                    ] add6.nsys-rep[1/1] [=====31%                    ] add6.nsys-rep[1/1] [======35%                   ] add6.nsys-rep[1/1] [=======36%                  ] add6.nsys-rep[1/1] [=======38%                  ] add6.nsys-rep[1/1] [=======39%                  ] add6.nsys-rep[1/1] [========40%                 ] add6.nsys-rep[1/1] [========41%                 ] add6.nsys-rep[1/1] [=========43%                ] add6.nsys-rep[1/1] [=========45%                ] add6.nsys-rep[1/1] [=========46%                ] add6.nsys-rep[1/1] [==========47%               ] add6.nsys-rep[1/1] [===========51%              ] add6.nsys-rep[1/1] [===========52%              ] add6.nsys-rep[1/1] [===========53%              ] add6.nsys-rep[1/1] [============54%             ] add6.nsys-rep[1/1] [============55%             ] add6.nsys-rep[1/1] [============56%             ] add6.nsys-rep[1/1] [=============58%            ] add6.nsys-rep[1/1] [==============61%           ] add6.nsys-rep[1/1] [==================77%       ] add6.nsys-rep[1/1] [==================78%       ] add6.nsys-rep[1/1] [========================100%] add6.nsys-rep[1/1] [========================100%] add6.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add6.nsys-rep
+Finished at: Mon Feb  2 03:53:31 UTC 2026
+
+========================================
+Running: nsys profile -o add/add7 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 1 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 03:53:31 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 1, Tokens: 4096, Effective tokens: 4096
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          4096
+  Hidden dim:      8192
+  Total elements:  33,554,432
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [4096, 8192] torch.bfloat16 (in-place output)
+  residual:      [4096, 8192] torch.bfloat16 (in-place updated)
+  weight:        [8192] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          67.11 MB (tokens x hidden_dim x 2)
+  Read residual:       67.11 MB (tokens x hidden_dim x 2)
+  Read weight:         16.38 KB (hidden_dim x 2, L2 cached)
+  Write input:         67.11 MB (tokens x hidden_dim x 2)
+  Write residual:      67.11 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         134.23 MB
+  Total write:        134.22 MB
+  Total:              268.45 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0658 ms
+  Std:   0.0073 ms
+  Min:   0.0615 ms
+  Max:   0.1330 ms
+
+Bandwidth:
+  4081.5 GB/s (51.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-a40f.qdstrm'
+[1/1] [0%                          ] add7.nsys-rep[1/1] [0%                          ] add7.nsys-rep[1/1] [==20%                       ] add7.nsys-rep[1/1] [===22%                      ] add7.nsys-rep[1/1] [===24%                      ] add7.nsys-rep[1/1] [====25%                     ] add7.nsys-rep[1/1] [====26%                     ] add7.nsys-rep[1/1] [====27%                     ] add7.nsys-rep[1/1] [=====29%                    ] add7.nsys-rep[1/1] [=====31%                    ] add7.nsys-rep[1/1] [======35%                   ] add7.nsys-rep[1/1] [=======36%                  ] add7.nsys-rep[1/1] [=======38%                  ] add7.nsys-rep[1/1] [=======39%                  ] add7.nsys-rep[1/1] [========40%                 ] add7.nsys-rep[1/1] [========41%                 ] add7.nsys-rep[1/1] [========42%                 ] add7.nsys-rep[1/1] [=========43%                ] add7.nsys-rep[1/1] [=========44%                ] add7.nsys-rep[1/1] [=========45%                ] add7.nsys-rep[1/1] [=========46%                ] add7.nsys-rep[1/1] [==========47%               ] add7.nsys-rep[1/1] [===========52%              ] add7.nsys-rep[1/1] [===========53%              ] add7.nsys-rep[1/1] [============55%             ] add7.nsys-rep[1/1] [============56%             ] add7.nsys-rep[1/1] [=============58%            ] add7.nsys-rep[1/1] [==============61%           ] add7.nsys-rep[1/1] [==================78%       ] add7.nsys-rep[1/1] [========================100%] add7.nsys-rep[1/1] [========================100%] add7.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add7.nsys-rep
+Finished at: Mon Feb  2 03:53:40 UTC 2026
+
+========================================
+Running: nsys profile -o add/add8 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 2048 --hidden-dim 3072
+Started at: Mon Feb  2 03:53:40 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 4, Tokens: 2048, Effective tokens: 8192
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          8192
+  Hidden dim:      3072
+  Total elements:  25,165,824
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [8192, 3072] torch.bfloat16 (in-place output)
+  residual:      [8192, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:          50.33 MB (tokens x hidden_dim x 2)
+  Read residual:       50.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:         50.33 MB (tokens x hidden_dim x 2)
+  Write residual:      50.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         100.67 MB
+  Total write:        100.66 MB
+  Total:              201.33 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0539 ms
+  Std:   0.0061 ms
+  Min:   0.0499 ms
+  Max:   0.1073 ms
+
+Bandwidth:
+  3736.7 GB/s (46.7% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-eb1b.qdstrm'
+[1/1] [0%                          ] add8.nsys-rep[1/1] [0%                          ] add8.nsys-rep[1/1] [==19%                       ] add8.nsys-rep[1/1] [==21%                       ] add8.nsys-rep[1/1] [===24%                      ] add8.nsys-rep[1/1] [====25%                     ] add8.nsys-rep[1/1] [====26%                     ] add8.nsys-rep[1/1] [====28%                     ] add8.nsys-rep[1/1] [=====30%                    ] add8.nsys-rep[1/1] [======34%                   ] add8.nsys-rep[1/1] [======35%                   ] add8.nsys-rep[1/1] [=======37%                  ] add8.nsys-rep[1/1] [=======38%                  ] add8.nsys-rep[1/1] [=======39%                  ] add8.nsys-rep[1/1] [========41%                 ] add8.nsys-rep[1/1] [========42%                 ] add8.nsys-rep[1/1] [=========44%                ] add8.nsys-rep[1/1] [=========45%                ] add8.nsys-rep[1/1] [=========46%                ] add8.nsys-rep[1/1] [==========47%               ] add8.nsys-rep[1/1] [===========51%              ] add8.nsys-rep[1/1] [===========53%              ] add8.nsys-rep[1/1] [============55%             ] add8.nsys-rep[1/1] [============56%             ] add8.nsys-rep[1/1] [============57%             ] add8.nsys-rep[1/1] [=============58%            ] add8.nsys-rep[1/1] [==============61%           ] add8.nsys-rep[1/1] [==================77%       ] add8.nsys-rep[1/1] [========================100%] add8.nsys-rep[1/1] [========================100%] add8.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add8.nsys-rep
+Finished at: Mon Feb  2 03:53:51 UTC 2026
+
+========================================
+Running: nsys profile -o add/add9 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:53:51 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 4, Tokens: 4096, Effective tokens: 16384
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          16384
+  Hidden dim:      3072
+  Total elements:  50,331,648
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [16384, 3072] torch.bfloat16 (in-place output)
+  residual:      [16384, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:         100.66 MB (tokens x hidden_dim x 2)
+  Read residual:      100.66 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:        100.66 MB (tokens x hidden_dim x 2)
+  Write residual:     100.66 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         201.33 MB
+  Total write:        201.33 MB
+  Total:              402.66 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.0883 ms
+  Std:   0.0062 ms
+  Min:   0.0836 ms
+  Max:   0.1337 ms
+
+Bandwidth:
+  4561.8 GB/s (57.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-fe95.qdstrm'
+[1/1] [0%                          ] add9.nsys-rep[1/1] [0%                          ] add9.nsys-rep[1/1] [==19%                       ] add9.nsys-rep[1/1] [==21%                       ] add9.nsys-rep[1/1] [===23%                      ] add9.nsys-rep[1/1] [===24%                      ] add9.nsys-rep[1/1] [====25%                     ] add9.nsys-rep[1/1] [====26%                     ] add9.nsys-rep[1/1] [====27%                     ] add9.nsys-rep[1/1] [====28%                     ] add9.nsys-rep[1/1] [=====29%                    ] add9.nsys-rep[1/1] [=====30%                    ] add9.nsys-rep[1/1] [======34%                   ] add9.nsys-rep[1/1] [=======36%                  ] add9.nsys-rep[1/1] [=======37%                  ] add9.nsys-rep[1/1] [=======38%                  ] add9.nsys-rep[1/1] [=======39%                  ] add9.nsys-rep[1/1] [========41%                 ] add9.nsys-rep[1/1] [========42%                 ] add9.nsys-rep[1/1] [=========43%                ] add9.nsys-rep[1/1] [=========45%                ] add9.nsys-rep[1/1] [===========50%              ] add9.nsys-rep[1/1] [===========51%              ] add9.nsys-rep[1/1] [===========53%              ] add9.nsys-rep[1/1] [============54%             ] add9.nsys-rep[1/1] [============55%             ] add9.nsys-rep[1/1] [============56%             ] add9.nsys-rep[1/1] [============57%             ] add9.nsys-rep[1/1] [=============58%            ] add9.nsys-rep[1/1] [==============61%           ] add9.nsys-rep[1/1] [==================77%       ] add9.nsys-rep[1/1] [========================100%] add9.nsys-rep[1/1] [========================100%] add9.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add9.nsys-rep
+Finished at: Mon Feb  2 03:54:00 UTC 2026
+
+========================================
+Running: nsys profile -o add/add10 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 4 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:54:00 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 4, Tokens: 8192, Effective tokens: 32768
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          32768
+  Hidden dim:      3072
+  Total elements:  100,663,296
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [32768, 3072] torch.bfloat16 (in-place output)
+  residual:      [32768, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:         201.33 MB (tokens x hidden_dim x 2)
+  Read residual:      201.33 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:        201.33 MB (tokens x hidden_dim x 2)
+  Write residual:     201.33 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         402.66 MB
+  Total write:        402.65 MB
+  Total:              805.31 MB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.1550 ms
+  Std:   0.0058 ms
+  Min:   0.1513 ms
+  Max:   0.1996 ms
+
+Bandwidth:
+  5197.2 GB/s (65.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-7e41.qdstrm'
+[1/1] [0%                          ] add10.nsys-rep[1/1] [0%                          ] add10.nsys-rep[1/1] [==18%                       ] add10.nsys-rep[1/1] [==21%                       ] add10.nsys-rep[1/1] [===23%                      ] add10.nsys-rep[1/1] [===24%                      ] add10.nsys-rep[1/1] [====25%                     ] add10.nsys-rep[1/1] [====26%                     ] add10.nsys-rep[1/1] [====27%                     ] add10.nsys-rep[1/1] [====28%                     ] add10.nsys-rep[1/1] [=====32%                    ] add10.nsys-rep[1/1] [======33%                   ] add10.nsys-rep[1/1] [======35%                   ] add10.nsys-rep[1/1] [=======36%                  ] add10.nsys-rep[1/1] [=======38%                  ] add10.nsys-rep[1/1] [=======39%                  ] add10.nsys-rep[1/1] [========41%                 ] add10.nsys-rep[1/1] [========42%                 ] add10.nsys-rep[1/1] [=========43%                ] add10.nsys-rep[1/1] [=========44%                ] add10.nsys-rep[1/1] [===========50%              ] add10.nsys-rep[1/1] [============54%             ] add10.nsys-rep[1/1] [============55%             ] add10.nsys-rep[1/1] [============57%             ] add10.nsys-rep[1/1] [=============60%            ] add10.nsys-rep[1/1] [==================76%       ] add10.nsys-rep[1/1] [========================100%] add10.nsys-rep[1/1] [========================100%] add10.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add10.nsys-rep
+Finished at: Mon Feb  2 03:54:11 UTC 2026
+
+========================================
+Running: nsys profile -o add/add11 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:54:11 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          65536
+  Hidden dim:      3072
+  Total elements:  201,326,592
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [65536, 3072] torch.bfloat16 (in-place output)
+  residual:      [65536, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:         402.65 MB (tokens x hidden_dim x 2)
+  Read residual:      402.65 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:        402.65 MB (tokens x hidden_dim x 2)
+  Write residual:     402.65 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:         805.31 MB
+  Total write:        805.31 MB
+  Total:                1.61 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.2882 ms
+  Std:   0.0057 ms
+  Min:   0.2843 ms
+  Max:   0.3399 ms
+
+Bandwidth:
+  5589.0 GB/s (69.9% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-a727.qdstrm'
+[1/1] [0%                          ] add11.nsys-rep[1/1] [0%                          ] add11.nsys-rep[1/1] [==20%                       ] add11.nsys-rep[1/1] [===22%                      ] add11.nsys-rep[1/1] [===24%                      ] add11.nsys-rep[1/1] [====25%                     ] add11.nsys-rep[1/1] [====26%                     ] add11.nsys-rep[1/1] [====27%                     ] add11.nsys-rep[1/1] [====28%                     ] add11.nsys-rep[1/1] [=====29%                    ] add11.nsys-rep[1/1] [=====31%                    ] add11.nsys-rep[1/1] [======35%                   ] add11.nsys-rep[1/1] [=======37%                  ] add11.nsys-rep[1/1] [=======38%                  ] add11.nsys-rep[1/1] [=======39%                  ] add11.nsys-rep[1/1] [========40%                 ] add11.nsys-rep[1/1] [========42%                 ] add11.nsys-rep[1/1] [=========43%                ] add11.nsys-rep[1/1] [=========44%                ] add11.nsys-rep[1/1] [=========46%                ] add11.nsys-rep[1/1] [===========50%              ] add11.nsys-rep[1/1] [===========52%              ] add11.nsys-rep[1/1] [===========53%              ] add11.nsys-rep[1/1] [============54%             ] add11.nsys-rep[1/1] [============56%             ] add11.nsys-rep[1/1] [============57%             ] add11.nsys-rep[1/1] [=============58%            ] add11.nsys-rep[1/1] [==============61%           ] add11.nsys-rep[1/1] [==================78%       ] add11.nsys-rep[1/1] [========================100%] add11.nsys-rep[1/1] [========================100%] add11.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add11.nsys-rep
+Finished at: Mon Feb  2 03:54:20 UTC 2026
+
+========================================
+Running: nsys profile -o add/add12 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:54:20 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 16, Tokens: 8192, Effective tokens: 131072
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          131072
+  Hidden dim:      3072
+  Total elements:  402,653,184
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [131072, 3072] torch.bfloat16 (in-place output)
+  residual:      [131072, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:         805.31 MB (tokens x hidden_dim x 2)
+  Read residual:      805.31 MB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:        805.31 MB (tokens x hidden_dim x 2)
+  Write residual:     805.31 MB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           1.61 GB
+  Total write:          1.61 GB
+  Total:                3.22 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.5545 ms
+  Std:   0.0060 ms
+  Min:   0.5501 ms
+  Max:   0.6073 ms
+
+Bandwidth:
+  5809.1 GB/s (72.6% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-1e33.qdstrm'
+[1/1] [0%                          ] add12.nsys-rep[1/1] [0%                          ] add12.nsys-rep[1/1] [5%                          ] add12.nsys-rep[1/1] [====25%                     ] add12.nsys-rep[1/1] [====26%                     ] add12.nsys-rep[1/1] [====27%                     ] add12.nsys-rep[1/1] [====28%                     ] add12.nsys-rep[1/1] [=====29%                    ] add12.nsys-rep[1/1] [=====30%                    ] add12.nsys-rep[1/1] [=====31%                    ] add12.nsys-rep[1/1] [=======36%                  ] add12.nsys-rep[1/1] [=======38%                  ] add12.nsys-rep[1/1] [=======39%                  ] add12.nsys-rep[1/1] [========40%                 ] add12.nsys-rep[1/1] [========41%                 ] add12.nsys-rep[1/1] [========42%                 ] add12.nsys-rep[1/1] [=========46%                ] add12.nsys-rep[1/1] [==========47%               ] add12.nsys-rep[1/1] [===========51%              ] add12.nsys-rep[1/1] [===========52%              ] add12.nsys-rep[1/1] [===========53%              ] add12.nsys-rep[1/1] [============55%             ] add12.nsys-rep[1/1] [============56%             ] add12.nsys-rep[1/1] [============57%             ] add12.nsys-rep[1/1] [=============58%            ] add12.nsys-rep[1/1] [=============60%            ] add12.nsys-rep[1/1] [==============64%           ] add12.nsys-rep[1/1] [==================78%       ] add12.nsys-rep[1/1] [========================100%] add12.nsys-rep[1/1] [========================100%] add12.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add12.nsys-rep
+Finished at: Mon Feb  2 03:54:29 UTC 2026
+
+========================================
+Running: nsys profile -o add/add13 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 4096 --hidden-dim 3072
+Started at: Mon Feb  2 03:54:29 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 64, Tokens: 4096, Effective tokens: 262144
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          262144
+  Hidden dim:      3072
+  Total elements:  805,306,368
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [262144, 3072] torch.bfloat16 (in-place output)
+  residual:      [262144, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:           1.61 GB (tokens x hidden_dim x 2)
+  Read residual:        1.61 GB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:          1.61 GB (tokens x hidden_dim x 2)
+  Write residual:       1.61 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           3.22 GB
+  Total write:          3.22 GB
+  Total:                6.44 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  1.0888 ms
+  Std:   0.0076 ms
+  Min:   1.0830 ms
+  Max:   1.1494 ms
+
+Bandwidth:
+  5917.1 GB/s (74.0% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-4733.qdstrm'
+[1/1] [0%                          ] add13.nsys-rep[1/1] [0%                          ] add13.nsys-rep[1/1] [==21%                       ] add13.nsys-rep[1/1] [===23%                      ] add13.nsys-rep[1/1] [====25%                     ] add13.nsys-rep[1/1] [====26%                     ] add13.nsys-rep[1/1] [====27%                     ] add13.nsys-rep[1/1] [====28%                     ] add13.nsys-rep[1/1] [=====29%                    ] add13.nsys-rep[1/1] [=====30%                    ] add13.nsys-rep[1/1] [=====32%                    ] add13.nsys-rep[1/1] [=======36%                  ] add13.nsys-rep[1/1] [=======37%                  ] add13.nsys-rep[1/1] [=======39%                  ] add13.nsys-rep[1/1] [========40%                 ] add13.nsys-rep[1/1] [========41%                 ] add13.nsys-rep[1/1] [========42%                 ] add13.nsys-rep[1/1] [=========43%                ] add13.nsys-rep[1/1] [=========44%                ] add13.nsys-rep[1/1] [=========45%                ] add13.nsys-rep[1/1] [=========46%                ] add13.nsys-rep[1/1] [==========48%               ] add13.nsys-rep[1/1] [===========50%              ] add13.nsys-rep[1/1] [===========52%              ] add13.nsys-rep[1/1] [===========53%              ] add13.nsys-rep[1/1] [============54%             ] add13.nsys-rep[1/1] [============55%             ] add13.nsys-rep[1/1] [============56%             ] add13.nsys-rep[1/1] [============57%             ] add13.nsys-rep[1/1] [=============58%            ] add13.nsys-rep[1/1] [=============60%            ] add13.nsys-rep[1/1] [===============65%          ] add13.nsys-rep[1/1] [===================79%      ] add13.nsys-rep[1/1] [========================100%] add13.nsys-rep[1/1] [========================100%] add13.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add13.nsys-rep
+Finished at: Mon Feb  2 03:54:38 UTC 2026
+
+========================================
+Running: nsys profile -o add/add14 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 64 --tokens 8192 --hidden-dim 3072
+Started at: Mon Feb  2 03:54:38 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 64, Tokens: 8192, Effective tokens: 524288
+  Hidden dim: 3072
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          524288
+  Hidden dim:      3072
+  Total elements:  1,610,612,736
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [524288, 3072] torch.bfloat16 (in-place output)
+  residual:      [524288, 3072] torch.bfloat16 (in-place updated)
+  weight:        [3072] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:           3.22 GB (tokens x hidden_dim x 2)
+  Read residual:        3.22 GB (tokens x hidden_dim x 2)
+  Read weight:          6.14 KB (hidden_dim x 2, L2 cached)
+  Write input:          3.22 GB (tokens x hidden_dim x 2)
+  Write residual:       3.22 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           6.44 GB
+  Total write:          6.44 GB
+  Total:               12.88 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  2.1595 ms
+  Std:   0.0139 ms
+  Min:   2.1470 ms
+  Max:   2.2172 ms
+
+Bandwidth:
+  5966.6 GB/s (74.6% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-58e1.qdstrm'
+[1/1] [0%                          ] add14.nsys-rep[1/1] [0%                          ] add14.nsys-rep[1/1] [=17%                        ] add14.nsys-rep[1/1] [==21%                       ] add14.nsys-rep[1/1] [===22%                      ] add14.nsys-rep[1/1] [===24%                      ] add14.nsys-rep[1/1] [====25%                     ] add14.nsys-rep[1/1] [====26%                     ] add14.nsys-rep[1/1] [====27%                     ] add14.nsys-rep[1/1] [====28%                     ] add14.nsys-rep[1/1] [=====29%                    ] add14.nsys-rep[1/1] [=====30%                    ] add14.nsys-rep[1/1] [======33%                   ] add14.nsys-rep[1/1] [======34%                   ] add14.nsys-rep[1/1] [======35%                   ] add14.nsys-rep[1/1] [=======36%                  ] add14.nsys-rep[1/1] [=======37%                  ] add14.nsys-rep[1/1] [=======38%                  ] add14.nsys-rep[1/1] [=======39%                  ] add14.nsys-rep[1/1] [========40%                 ] add14.nsys-rep[1/1] [========41%                 ] add14.nsys-rep[1/1] [========42%                 ] add14.nsys-rep[1/1] [=========43%                ] add14.nsys-rep[1/1] [=========44%                ] add14.nsys-rep[1/1] [==========47%               ] add14.nsys-rep[1/1] [==========49%               ] add14.nsys-rep[1/1] [===========50%              ] add14.nsys-rep[1/1] [===========52%              ] add14.nsys-rep[1/1] [============54%             ] add14.nsys-rep[1/1] [==============61%           ] add14.nsys-rep[1/1] [===================81%      ] add14.nsys-rep[1/1] [========================100%] add14.nsys-rep[1/1] [========================100%] add14.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add14.nsys-rep
+Finished at: Mon Feb  2 03:54:49 UTC 2026
+
+========================================
+Running: nsys profile -o add/add15 python scripts/profile_fused_add_rms_norm_bandwidth.py --warmup 100 --iters 100 --batch-size 16 --tokens 4096 --hidden-dim 8192
+Started at: Mon Feb  2 03:54:49 UTC 2026
+----------------------------------------
+Profiling vLLM fused_add_rms_norm kernel...
+  Batch size: 16, Tokens: 4096, Effective tokens: 65536
+  Hidden dim: 8192
+  Clear L2 cache: True
+
+==========================================================================
+fused_add_rms_norm Kernel Memory Bandwidth Profile
+==========================================================================
+
+Configuration:
+  Tokens:          65536
+  Hidden dim:      8192
+  Total elements:  536,870,912
+  Data type:       torch.bfloat16 (2 bytes/element)
+  Epsilon:         1e-06
+
+Tensor Shapes:
+  input:         [65536, 8192] torch.bfloat16 (in-place output)
+  residual:      [65536, 8192] torch.bfloat16 (in-place updated)
+  weight:        [8192] torch.bfloat16
+
+Operation (in-place):
+  residual += input
+  input = rms_norm(residual) * weight
+
+Memory Traffic:
+  Read input:           1.07 GB (tokens x hidden_dim x 2)
+  Read residual:        1.07 GB (tokens x hidden_dim x 2)
+  Read weight:         16.38 KB (hidden_dim x 2, L2 cached)
+  Write input:          1.07 GB (tokens x hidden_dim x 2)
+  Write residual:       1.07 GB (tokens x hidden_dim x 2)
+  ------------------------------------
+  Total read:           2.15 GB
+  Total write:          2.15 GB
+  Total:                4.29 GB
+
+Timing (100 iterations, L2 cache cleared):
+  Mean:  0.6720 ms
+  Std:   0.0166 ms
+  Min:   0.6608 ms
+  Max:   0.7563 ms
+
+Bandwidth:
+  6391.2 GB/s (79.9% of 8000 GB/s peak)
+==========================================================================
+Collecting data...
+Generating '/tmp/nsys-report-25f6.qdstrm'
+[1/1] [0%                          ] add15.nsys-rep[1/1] [0%                          ] add15.nsys-rep[1/1] [==21%                       ] add15.nsys-rep[1/1] [===23%                      ] add15.nsys-rep[1/1] [====25%                     ] add15.nsys-rep[1/1] [====26%                     ] add15.nsys-rep[1/1] [====27%                     ] add15.nsys-rep[1/1] [====28%                     ] add15.nsys-rep[1/1] [=====29%                    ] add15.nsys-rep[1/1] [=====30%                    ] add15.nsys-rep[1/1] [=====31%                    ] add15.nsys-rep[1/1] [=======36%                  ] add15.nsys-rep[1/1] [=======37%                  ] add15.nsys-rep[1/1] [=======39%                  ] add15.nsys-rep[1/1] [========40%                 ] add15.nsys-rep[1/1] [========41%                 ] add15.nsys-rep[1/1] [========42%                 ] add15.nsys-rep[1/1] [=========43%                ] add15.nsys-rep[1/1] [=========44%                ] add15.nsys-rep[1/1] [=========45%                ] add15.nsys-rep[1/1] [=========46%                ] add15.nsys-rep[1/1] [==========47%               ] add15.nsys-rep[1/1] [==========48%               ] add15.nsys-rep[1/1] [==========49%               ] add15.nsys-rep[1/1] [===========51%              ] add15.nsys-rep[1/1] [===========52%              ] add15.nsys-rep[1/1] [===========53%              ] add15.nsys-rep[1/1] [============54%             ] add15.nsys-rep[1/1] [============55%             ] add15.nsys-rep[1/1] [============56%             ] add15.nsys-rep[1/1] [=============58%            ] add15.nsys-rep[1/1] [=============60%            ] add15.nsys-rep[1/1] [===============65%          ] add15.nsys-rep[1/1] [==================78%       ] add15.nsys-rep[1/1] [========================100%] add15.nsys-rep[1/1] [========================100%] add15.nsys-rep
+Generated:
+    /home/samuel/vllm/add/add15.nsys-rep
+Finished at: Mon Feb  2 03:55:01 UTC 2026
+
+All runs completed successfully.
